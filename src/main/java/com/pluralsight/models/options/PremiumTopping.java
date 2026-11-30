@@ -1,4 +1,4 @@
-package com.pluralsight.models.ingredients;
+package com.pluralsight.models.options;
 
 public enum PremiumTopping {
     ORIGINAL("Original Cloud"),
@@ -6,7 +6,7 @@ public enum PremiumTopping {
     PECAN("Pecan Cloud)"),
     STRAWBERRY("Strawberry Cloud"),
     GUAVA("Guava Cloud"),
-    NULL("No Foam");
+    NONE("No Foam");
 
     private final String label;
 
@@ -15,8 +15,8 @@ public enum PremiumTopping {
         this.label = label;
     }
 
-    // Use for printing
-    public String getPremiumTopping() {
+    @Override
+    public String toString() {
         return this.label;
     }
 }

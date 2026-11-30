@@ -1,4 +1,4 @@
-package com.pluralsight.models.ingredients;
+package com.pluralsight.models.options;
 
 public enum RegularTopping {
     BROWN_SUGAR_BOBA("Brown Sugar Boba"),
@@ -9,7 +9,8 @@ public enum RegularTopping {
     GREEN_GRAPE_PUREE("Green Grape Puree"),
     GRAPERFRUIT_PULP("Grapefruit Pulp"),
     GUAVA_JUICE("Guava Juice"),
-    COCONUT_MILK_JELLY("Coconut Milk Jelly");
+    COCONUT_MILK_JELLY("Coconut Milk Jelly"),
+    NONE("No toppings");
 
     private final String label;
 
@@ -18,8 +19,8 @@ public enum RegularTopping {
         this.label = label;
     }
 
-    // Use for printing
-    public String getRegularTopping() {
+    @Override
+    public String toString() {
         return this.label;
     }
 }

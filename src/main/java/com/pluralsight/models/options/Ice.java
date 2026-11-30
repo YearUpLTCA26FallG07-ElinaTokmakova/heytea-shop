@@ -1,4 +1,4 @@
-package com.pluralsight.models.ingredients;
+package com.pluralsight.models.options;
 
 public enum Ice {
     REGULAR("Regular Ice"),
@@ -11,8 +11,8 @@ public enum Ice {
         this.label = label;
     }
 
-    // Use for printing
-    public String getIce() {
+    @Override
+    public String toString() {
         return this.label;
     }
 }

@@ -1,4 +1,4 @@
-package com.pluralsight.models.ingredients;
+package com.pluralsight.models.options;
 
 public enum Sugar {
    REGULAR("Regular Sugar"),
@@ -14,8 +14,8 @@ public enum Sugar {
         this.label = label;
     }
 
-    // Use for printing
-    public String getSugar() {
+    @Override
+    public String toString() {
         return this.label;
     }
 }

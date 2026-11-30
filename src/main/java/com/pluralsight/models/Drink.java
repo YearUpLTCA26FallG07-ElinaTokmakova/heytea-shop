@@ -1,22 +1,172 @@
 package com.pluralsight.models;
 
-import com.pluralsight.models.ingredients.*;
+import com.pluralsight.models.options.*;
 
 import java.math.BigDecimal;
 import java.util.List;
 
 public class Drink implements Item {
+    private DrinkSize size;
     private BaseTea base;
     private Milk milk;
     private boolean extraMilk;
     private List<PremiumTopping> premiumToppings;
     private boolean extraFoam;
     private List<RegularTopping> regularToppings;
-private Sugar sugar;
-    private String ice; // Regular, less, no ice
+    private Sugar sugar;
+    private Ice ice;
+    private BigDecimal priceBase;
+    private BigDecimal priceMilk;
+    private BigDecimal priceExtraMilk;
+    private BigDecimal priceRegularTopping;
+    private BigDecimal pricePremiumTopping;
+    private BigDecimal priceExtraFoam;
+
+    public Drink(DrinkSize size, BaseTea base, Milk milk, boolean extraMilk, List<PremiumTopping> premiumToppings, boolean extraFoam, List<RegularTopping> regularToppings, Sugar sugar, Ice ice) {
+        this.size = size;
+        this.base = base;
+        this.milk = milk;
+        this.extraMilk = extraMilk;
+        this.premiumToppings = premiumToppings;
+        this.extraFoam = extraFoam;
+        this.regularToppings = regularToppings;
+        this.sugar = sugar;
+        this.ice = ice;
+        switch (size) {
+            case SMALL -> this.priceBase = new BigDecimal("4.00");
+            case MEDIUM -> this.priceBase = new BigDecimal("4.75");
+            case LARGE -> this.priceBase = new BigDecimal("5.50");
+            default -> throw new IllegalStateException("Unexpected value: " + size);
+        }
+    }
+
+    public DrinkSize getSize() {
+        return size;
+    }
+
+    public void setSize(DrinkSize size) {
+        this.size = size;
+    }
+
+    public BaseTea getBase() {
+        return base;
+    }
+
+    public void setBase(BaseTea base) {
+        this.base = base;
+    }
+
+    public Milk getMilk() {
+        return milk;
+    }
+
+    public void setMilk(Milk milk) {
+        this.milk = milk;
+    }
+
+    public boolean isExtraMilk() {
+        return extraMilk;
+    }
+
+    public void setExtraMilk(boolean extraMilk) {
+        this.extraMilk = extraMilk;
+    }
+
+    public List<PremiumTopping> getPremiumToppings() {
+        return premiumToppings;
+    }
+
+    public void setPremiumToppings(List<PremiumTopping> premiumToppings) {
+        this.premiumToppings = premiumToppings;
+    }
+
+    public boolean isExtraFoam() {
+        return extraFoam;
+    }
+
+    public void setExtraFoam(boolean extraFoam) {
+        this.extraFoam = extraFoam;
+    }
+
+    public List<RegularTopping> getRegularToppings() {
+        return regularToppings;
+    }
+
+    public void setRegularToppings(List<RegularTopping> regularToppings) {
+        this.regularToppings = regularToppings;
+    }
+
+    public Sugar getSugar() {
+        return sugar;
+    }
+
+    public void setSugar(Sugar sugar) {
+        this.sugar = sugar;
+    }
+
+    public Ice getIce() {
+        return ice;
+    }
+
+    public void setIce(Ice ice) {
+        this.ice = ice;
+    }
+
+    public BigDecimal getPriceBase() {
+        return priceBase;
+    }
+
+    public void setPriceBase(BigDecimal priceBase) {
+        this.priceBase = priceBase;
+    }
+
+    public BigDecimal getPriceMilk() {
+        return priceMilk;
+    }
+
+    public void setPriceMilk(BigDecimal priceMilk) {
+        this.priceMilk = priceMilk;
+    }
+
+    public BigDecimal getPriceExtraMilk() {
+        return priceExtraMilk;
+    }
+
+    public void setPriceExtraMilk(BigDecimal priceExtraMilk) {
+        this.priceExtraMilk = priceExtraMilk;
+    }
+
+    public BigDecimal getPriceRegularTopping() {
+        return priceRegularTopping;
+    }
+
+    public void setPriceRegularTopping(BigDecimal priceRegularTopping) {
+        this.priceRegularTopping = priceRegularTopping;
+    }
+
+    public BigDecimal getPricePremiumTopping() {
+        return pricePremiumTopping;
+    }
+
+    public void setPricePremiumTopping(BigDecimal pricePremiumTopping) {
+        this.pricePremiumTopping = pricePremiumTopping;
+    }
+
+    public BigDecimal getPriceExtraFoam() {
+        return priceExtraFoam;
+    }
+
+    public void setPriceExtraFoam(BigDecimal priceExtraFoam) {
+        this.priceExtraFoam = priceExtraFoam;
+    }
 
     @Override
     public BigDecimal getTotalPrice() {
-        return null;
+        return priceBase;
+    }
+
+    @Override
+    public String toString() {
+        return super.toString();
     }
 }

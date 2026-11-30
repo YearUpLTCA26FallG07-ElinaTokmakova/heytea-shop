@@ -1,4 +1,4 @@
-package com.pluralsight.models.ingredients;
+package com.pluralsight.models.options;
 
 public enum BaseTea {
         OOLONG("Oolong Tea"),
@@ -12,8 +12,8 @@ public enum BaseTea {
             this.label = label;
         }
 
-        // Use for printing
-        public String getBaseTea() {
-            return this.label;
+        @Override
+        public String toString() {
+                return this.label;
         }
 }

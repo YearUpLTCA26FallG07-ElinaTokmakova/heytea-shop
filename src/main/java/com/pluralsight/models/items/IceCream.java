@@ -1,0 +1,30 @@
+package com.pluralsight.models.items;
+
+import java.math.BigDecimal;
+
+public enum IceCream implements Item{
+    JASMINE_VANILLA("Jasmine Vanilla"),
+    SALTED_CREAM_BLACK_TEA("Salted Cream Black Tea");
+
+    private final String label;
+    private final BigDecimal price = new BigDecimal("5.00");
+
+    IceCream(String label) {
+        this.label = label;
+    }
+
+    @Override
+    public String toString() {
+        return this.label;
+    }
+
+    public String toStringWithPrice() {
+        return String.format("""
+                %-30s $%.2f""", label, price);
+    }
+
+    @Override
+    public BigDecimal getPrice() {
+        return price;
+    }
+}

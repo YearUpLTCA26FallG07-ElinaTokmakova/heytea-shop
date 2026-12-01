@@ -1,6 +1,7 @@
 package com.pluralsight.userinterface;
 
 import com.pluralsight.models.items.BottledDrink;
+import com.pluralsight.models.items.IceCream;
 import com.pluralsight.models.items.Tea;
 import com.pluralsight.models.options.*;
 
@@ -41,23 +42,35 @@ public class UserInterface {
      */
     private static void displayOrderScreen() {
         orderCancelled = false;
-        System.out.println("""
+        while (true) {
+            if (orderCancelled) {
+                return;
+            }
+            System.out.println("""
                 \nExplore our menu
                 [1] Tea drinks
                 [2] Bottled drinks
                 [3] Ice cream
                 [4] Checkout
                 [0] Cancel order""");
-        while (true) {
-            if (orderCancelled) {
-                return;
-            }
             int choice = Console.promptForInt("› Select: ", false);
             switch (choice) { // Process selected menu option
-                case 1 -> addTeaDrink();
-                case 2 -> addBottledDrink();
-                case 3 -> addIceCream();
-                case 4 -> checkout();
+                case 1 -> {
+                    addTeaDrink();
+                    continue;
+                }
+                case 2 -> {
+                    addBottledDrink();
+                    continue;
+                }
+                case 3 -> {
+                    addIceCream();
+                    continue;
+                }
+                case 4 -> {
+                    checkout();
+                    continue;
+                }
                 case 0 -> {
                     confirmOrderCancellation();
                     return;
@@ -86,7 +99,7 @@ public class UserInterface {
         }
         boolean extraMilk = false;
         if (milk != Milk.NONE) { // Prompt for extra milk only if milk was selected
-            extraMilk = processExtraTopping("Would you like extra milk?");
+            extraMilk = selectExtraTopping("Would you like extra milk?");
         }
         if (orderCancelled) {
             return;
@@ -97,7 +110,7 @@ public class UserInterface {
         }
         boolean extraFoam = false;
         if (foam != PremiumTopping.NONE) { // Prompt for extra foam only if foam was selected
-            extraFoam = processExtraTopping("Would you like extra foam?");
+            extraFoam = selectExtraTopping("Would you like extra foam?");
         }
         if (orderCancelled) {
             return;
@@ -286,7 +299,7 @@ public class UserInterface {
      * @param text
      * @return
      */
-    private static boolean processExtraTopping(String text) {
+    private static boolean selectExtraTopping(String text) {
         System.out.printf("""
                 %n%s
                 [1] Yes
@@ -440,7 +453,7 @@ public class UserInterface {
                 "\n[1] " + Ice.REGULAR +
                 "\n[2] " + Ice.LESS +
                 "\n[3] " + Ice.NONE +
-                "\n[0] Cancel order");
+                "\n[0] Go back");
         while (true) {
             int choice = Console.promptForInt("› Select: ", false);
             switch (choice) { // Process selected menu option
@@ -468,21 +481,29 @@ public class UserInterface {
      */
     private static void addBottledDrink() {
         BottledDrink drink;
-        System.out.println("\nBottled drink options:" +
+        System.out.println(
+                "\n── Bottled Drinks (12oz | 355ml) ──────────" +
                 "\n[1] " + BottledDrink.WATER.toStringWithPrice() +
                 "\n[2] " + BottledDrink.FRESH_GRAPE_JUICE.toStringWithPrice() +
                 "\n[3] " + BottledDrink.FRESH_GUAVA_JUICE.toStringWithPrice() +
-                "\n[0] Cancel order");
+                "\n[0] Go back" +
+                "\n───────────────────────────────────────────");
         while (true) {
             int choice = Console.promptForInt("› Select: ", false);
             switch (choice) { // Process selected menu option
-                case 1 -> drink = BottledDrink.WATER;
-                case 2 -> drink = BottledDrink.FRESH_GRAPE_JUICE;
-                case 3 -> drink = BottledDrink.FRESH_GUAVA_JUICE;
-                case 0 -> {
-                    confirmOrderCancellation(); //todo
-                    break;
+                case 1 -> {
+                    drink = BottledDrink.WATER;
+                    return;
                 }
+                case 2 -> {
+                    drink = BottledDrink.FRESH_GRAPE_JUICE;
+                    return;
+                }
+                case 3 -> {
+                    drink = BottledDrink.FRESH_GUAVA_JUICE;
+                    return;
+                }
+                case 0 -> {return;}
                 default -> System.out.println("Invalid option, please try again.");
             }
         }
@@ -490,13 +511,36 @@ public class UserInterface {
     }
 
     private static void addIceCream() {
+        IceCream iceCream;
+        System.out.println(
+                "\n── Ice Cream (5oz | 140g) ───────────" +
+                        "\n[1] " + IceCream.JASMINE_VANILLA.toStringWithPrice() +
+                        "\n[2] " + IceCream.SALTED_CREAM_BLACK_TEA.toStringWithPrice() +
+                        "\n[0] Go back" +
+                        "\n───────────────────────────────────────────");
+        while (true) {
+            int choice = Console.promptForInt("› Select: ", false);
+            switch (choice) { // Process selected menu option
+                case 1 -> {
+                    iceCream = IceCream.JASMINE_VANILLA;
+                    return;
+                }
+                case 2 -> {
+                    iceCream = IceCream.SALTED_CREAM_BLACK_TEA;
+                    return;
+                }
+                case 0 -> {return;}
+                default -> System.out.println("Invalid option, please try again.");
+            }
+        }
+        // todo add to order
     }
 
     private static void checkout() {
     }
 
     private static void confirmOrderCancellation() {
-        ;//todo
+        //todo
         System.out.println("Order cancelled. ");
         orderCancelled = true;
     }

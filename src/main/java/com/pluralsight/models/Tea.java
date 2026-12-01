@@ -3,6 +3,7 @@ package com.pluralsight.models;
 import com.pluralsight.models.options.*;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Tea implements Item {
@@ -21,6 +22,7 @@ public class Tea implements Item {
     private BigDecimal priceRegularTopping;
     private BigDecimal pricePremiumTopping;
     private BigDecimal priceExtraFoam;
+    private final int maxRegularToppings = 3; // Up to 3 regular toppings for one Tea
 
     public Tea(TeaSize size, BaseTea base, Milk milk, boolean extraMilk, PremiumTopping foam, boolean extraFoam, List<RegularTopping> regularToppings, Sugar sugar, Ice ice) {
         this.size = size;
@@ -29,14 +31,14 @@ public class Tea implements Item {
         this.extraMilk = extraMilk;
         this.foam = foam;
         this.extraFoam = extraFoam;
-        this.regularToppings = regularToppings;
+        this.regularToppings = new ArrayList<>();
         this.sugar = sugar;
         this.ice = ice;
         switch (size) {
             case SMALL -> this.priceBase = new BigDecimal("4.00");
             case MEDIUM -> this.priceBase = new BigDecimal("4.75");
             case LARGE -> this.priceBase = new BigDecimal("5.50");
-            default -> throw new IllegalStateException("Unexpected value: " + size);
+            default -> throw new IllegalStateException("Something went wrong.");
         }
     }
 
@@ -158,6 +160,25 @@ public class Tea implements Item {
 
     public void setPriceExtraFoam(BigDecimal priceExtraFoam) {
         this.priceExtraFoam = priceExtraFoam;
+    }
+
+    /**
+     * Adds toppings to a list
+     */
+    public boolean addRegularTopping(RegularTopping topping) {
+        if (topping == null) {
+            return false;
+        }
+        if (this.regularToppings == null) {
+            this.regularToppings = new ArrayList<>();
+        }
+        if (this.regularToppings.size() >= maxRegularToppings) {
+            return false;
+        }
+        if (this.regularToppings.contains(topping)) {
+            return false;
+        }
+        return this.regularToppings.add(topping);
     }
 
     @Override

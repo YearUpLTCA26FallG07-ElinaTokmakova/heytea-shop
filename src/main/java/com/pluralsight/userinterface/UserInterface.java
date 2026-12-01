@@ -1,5 +1,6 @@
 package com.pluralsight.userinterface;
 
+import com.pluralsight.models.Tea;
 import com.pluralsight.models.options.*;
 
 import java.util.ArrayList;
@@ -20,9 +21,7 @@ public class UserInterface {
                     \nWould you like to start a new order?
                     [1] New order
                     [0] Exit""");
-            choice = Console.promptForInt(
-                    "› Select: ", false);
-
+            choice = Console.promptForInt("› Select: ", false);
             //todo NullPointerException?? 
             switch (choice) { // Process selected menu option
                 case 1 -> displayOrderScreen();
@@ -52,16 +51,14 @@ public class UserInterface {
             if (orderCancelled) {
                 return;
             }
-            int choice = Console.promptForInt(
-                    "› Select: ", false);
-
+            int choice = Console.promptForInt("› Select: ", false);
             switch (choice) { // Process selected menu option
-                case 1 -> processAddTeaDrink();
-                case 2 -> processAddBottledDrink();
-                case 3 -> processAddIceCream();
-                case 4 -> processCheckout();
+                case 1 -> addTeaDrink();
+                case 2 -> addBottledDrink();
+                case 3 -> addIceCream();
+                case 4 -> checkout();
                 case 0 -> {
-                    confirmCancelOrder();
+                    confirmOrderCancellation();
                     return;
                 }
                 default -> System.out.println("Invalid option, please try again.");
@@ -73,27 +70,40 @@ public class UserInterface {
      * Select and customize tea drink
      *
      */
-    private static void processAddTeaDrink() {
-        TeaSize size = processTeaSize();
+    private static void addTeaDrink() {
+        TeaSize size = selectTeaSize(); // Prompt for tea size
         if (orderCancelled) {
             return;
         }
-        BaseTea base = processBaseTea();
+        BaseTea base = selectBaseTea(); // Prompt for base tea flavor
         if (orderCancelled) {
             return;
         }
-        Milk milk = processMilk();
+        Milk milk = selectMilk(); // Prompt for milk type
         if (orderCancelled) {
             return;
         }
         if (milk != Milk.NONE) { // Prompt for extra milk only if milk was selected
             boolean extraMilk = processExtraTopping("Would you like extra milk?");
         }
-        PremiumTopping foam = processPremiumTopping();
+        if (orderCancelled) {
+            return;
+        }
+        PremiumTopping foam = selectPremiumTopping(); // Prompt for premium topping
+        if (orderCancelled) {
+            return;
+        }
         if (foam != PremiumTopping.NONE) { // Prompt for extra foam only if foam was selected
             boolean extraFoam = processExtraTopping("Would you like extra foam?");
         }
-        List<RegularTopping> regularToppings = new ArrayList<>();
+        if (orderCancelled) {
+            return;
+        }
+        List<RegularTopping> selectedToppings = addRegularToppings(); // Prompt for regular toppings
+        if (orderCancelled) {
+            return;
+        }
+
     }
 
     /**
@@ -101,7 +111,7 @@ public class UserInterface {
      *
      * @return
      */
-    private static TeaSize processTeaSize() {
+    private static TeaSize selectTeaSize() {
         System.out.println("\nWhat drink size would you like? " +
                 "\n[1] " + TeaSize.SMALL +
                 "\n[2] " + TeaSize.MEDIUM +
@@ -120,7 +130,7 @@ public class UserInterface {
                     return TeaSize.LARGE;
                 }
                 case 0 -> {
-                    confirmCancelOrder(); //todo
+                    confirmOrderCancellation(); //todo
                     return null;
                 }
                 default -> System.out.println("Invalid option, please try again.");
@@ -133,7 +143,7 @@ public class UserInterface {
      *
      * @return
      */
-    private static BaseTea processBaseTea() {
+    private static BaseTea selectBaseTea() {
         System.out.println("\nWhat base tea flavor would you like?:" +
                 "\n[1] " + BaseTea.OOLONG +
                 "\n[2] " + BaseTea.JASMINE_GREEN +
@@ -156,7 +166,7 @@ public class UserInterface {
                     return BaseTea.BLACK;
                 }
                 case 0 -> {
-                    confirmCancelOrder(); //todo
+                    confirmOrderCancellation(); //todo
                     return null;
                 }
                 default -> System.out.println("Invalid option, please try again.");
@@ -169,8 +179,8 @@ public class UserInterface {
      *
      * @return
      */
-    private static Milk processMilk() {
-        System.out.println("\nWhat kind of milk would you like?:" +
+    private static Milk selectMilk() {
+        System.out.println("\nWould you like any milk?:" +
                 "\n[1] " + Milk.COCONUT +
                 "\n[2] " + Milk.OAT +
                 "\n[3] " + Milk.ALMOND +
@@ -204,7 +214,7 @@ public class UserInterface {
                     return Milk.NONE;
                 }
                 case 0 -> {
-                    confirmCancelOrder(); //todo
+                    confirmOrderCancellation(); //todo
                     return null;
                 }
                 default -> System.out.println("Invalid option, please try again.");
@@ -217,10 +227,10 @@ public class UserInterface {
      *
      * @return
      */
-    private static PremiumTopping processPremiumTopping() {
+    private static PremiumTopping selectPremiumTopping() {
         System.out.println("\nAdd our handcrafted cloud foam" +
-                "(Whipped cream cheese, cream, milk, and salt for a thick, rich, " +
-                "slightly salty-sweet foam):" +
+                "\n(Whipped cream cheese, cream, milk, and salt" +
+                "\nfor a rich, slightly salty-sweet foam):" +
                 "\n[1] " + PremiumTopping.ORIGINAL +
                 "\n[2] " + PremiumTopping.PISTACHIO +
                 "\n[3] " + PremiumTopping.PECAN +
@@ -250,7 +260,7 @@ public class UserInterface {
                     return PremiumTopping.NONE;
                 }
                 case 0 -> {
-                    confirmCancelOrder(); //todo
+                    confirmOrderCancellation(); //todo
                     return null;
                 }
                 default -> System.out.println("Invalid option, please try again.");
@@ -281,7 +291,7 @@ public class UserInterface {
                     return false;
                 }
                 case 0 -> {
-                    confirmCancelOrder();
+                    confirmOrderCancellation();
                     return false;
                 }
             }
@@ -289,21 +299,97 @@ public class UserInterface {
     }
 
     /**
-     * Select bottled drink flavor
-     *
+     * Prompts customer for regular toppings – up to 3 choices
      */
-    private static void processAddBottledDrink() {
+    private static List<RegularTopping> addRegularToppings() {
+        int maxToppings = 3;
+        List<RegularTopping> selectedToppings = new ArrayList<>();
+        System.out.println("\nWould you like any toppings?" +
+                "\nYou can select up to 3 (e.g. 1, 3, 7):" +
+                "\n[1] " + RegularTopping.BROWN_SUGAR_BOBA +
+                "\n[2] " + RegularTopping.CRYSTAL_BOBA +
+                "\n[3] " + RegularTopping.SAGO_PEARLS +
+                "\n[4] " + RegularTopping.MANGO_PUREE +
+                "\n[5] " + RegularTopping.STRAWBERRY_PUREE +
+                "\n[6] " + RegularTopping.GREEN_GRAPE_PUREE +
+                "\n[7] " + RegularTopping.GRAPEFRUIT_PULP +
+                "\n[8] " + RegularTopping.GUAVA_JUICE +
+                "\n[9] " + RegularTopping.COCONUT_MILK_JELLY +
+                "\n[10] No toppings" +
+                "\n[0] Cancel Order");
+        while (true) {
+            String input = Console.promptForString("› Select: ", false);
+            if (input.isEmpty()) { // Prompt for input again if input is empty
+                System.out.println("Please enter a valid menu option.");
+                continue;
+            } else if (input.equals("0")) {
+                confirmOrderCancellation();
+                return null;
+            } else if (input.equals("10")) {
+                return new ArrayList<>();
+            }
+            String[] choices = input.split(","); // Split user input
+            if (choices.length > maxToppings) {
+                System.out.println("Please select up to 3 toppings.");
+                continue;
+            }
+            boolean invalid = false; // Used for prompting customer again in case some choice was invalid
+            for (String c : choices) {
+                c = c.trim();
+                if (c.isEmpty()) {
+                    invalid = true;
+                    break;
+                }
+                try {
+                    int choice = Integer.parseInt(c);
+                    RegularTopping topping = null;
+                    switch (choice) { // Process selected topping
+                        case 1 -> topping = RegularTopping.BROWN_SUGAR_BOBA;
+                        case 2 -> topping = RegularTopping.CRYSTAL_BOBA;
+                        case 3 -> topping = RegularTopping.SAGO_PEARLS;
+                        case 4 -> topping = RegularTopping.MANGO_PUREE;
+                        case 5 -> topping = RegularTopping.STRAWBERRY_PUREE;
+                        case 6 -> topping = RegularTopping.GREEN_GRAPE_PUREE;
+                        case 7 -> topping = RegularTopping.GRAPEFRUIT_PULP;
+                        case 8 -> topping = RegularTopping.GUAVA_JUICE;
+                        case 9 -> topping = RegularTopping.COCONUT_MILK_JELLY;
+                        default -> {}
+                    }
+                    if (topping == null) {
+                        invalid = true;
+                        break; // Exits "for" loop, prompts "while" again
+                    }
+                    selectedToppings.add(topping);
+                } catch (Exception e) {
+                    invalid = true;
+                    break;
+                }
+            }
+            if (invalid) {
+                System.out.println("Invalid option, please try again.");
+                continue;
+            }
+            return selectedToppings;
+        }
     }
 
-    private static void processAddIceCream() {
-    }
+        /**
+         * Select bottled drink flavor
+         *
+         */
+        private static void addBottledDrink () {
+        }
 
-    private static void processCheckout() {
-    }
+        private static void addIceCream () {
+        }
 
-    private static void confirmCancelOrder() {//todo
-        System.out.println("Order cancelled. ");
-        orderCancelled = true;
+        private static void checkout () {
+        }
+
+        private static void confirmOrderCancellation() {
+            ;//todo
+            System.out.println("Order cancelled. ");
+            orderCancelled = true;
+        }
     }
-}
 

@@ -7,10 +7,9 @@ public enum RegularTopping {
     MANGO_PUREE("Mango Puree"),
     STRAWBERRY_PUREE("Strawberry Puree"),
     GREEN_GRAPE_PUREE("Green Grape Puree"),
-    GRAPERFRUIT_PULP("Grapefruit Pulp"),
+    GRAPEFRUIT_PULP("Grapefruit Pulp"),
     GUAVA_JUICE("Guava Juice"),
-    COCONUT_MILK_JELLY("Coconut Milk Jelly"),
-    NONE("No toppings");
+    COCONUT_MILK_JELLY("Coconut Milk Jelly");
 
     private final String label;
 

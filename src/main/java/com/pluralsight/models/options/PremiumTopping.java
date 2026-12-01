@@ -3,7 +3,7 @@ package com.pluralsight.models.options;
 public enum PremiumTopping {
     ORIGINAL("Original Cloud"),
     PISTACHIO("Pistachio Cloud"),
-    PECAN("Pecan Cloud)"),
+    PECAN("Pecan Cloud"),
     STRAWBERRY("Strawberry Cloud"),
     GUAVA("Guava Cloud"),
     NONE("No Foam");

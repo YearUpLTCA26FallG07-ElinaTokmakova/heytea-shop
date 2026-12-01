@@ -1,4 +1,4 @@
-package com.pluralsight.models;
+package com.pluralsight.models.items;
 
 import com.pluralsight.models.options.*;
 
@@ -182,7 +182,7 @@ public class Tea implements Item {
     }
 
     @Override
-    public BigDecimal getTotalPrice() {
+    public BigDecimal getPrice() {
         return priceBase;
     }
 

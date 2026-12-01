@@ -1,6 +1,7 @@
 package com.pluralsight.userinterface;
 
-import com.pluralsight.models.Tea;
+import com.pluralsight.models.items.BottledDrink;
+import com.pluralsight.models.items.Tea;
 import com.pluralsight.models.options.*;
 
 import java.util.ArrayList;
@@ -462,10 +463,30 @@ public class UserInterface {
     }
 
     /**
-     * Select bottled drink flavor
+     * Select bottled drink
      *
      */
     private static void addBottledDrink() {
+        BottledDrink drink;
+        System.out.println("\nBottled drink options:" +
+                "\n[1] " + BottledDrink.WATER.toStringWithPrice() +
+                "\n[2] " + BottledDrink.FRESH_GRAPE_JUICE.toStringWithPrice() +
+                "\n[3] " + BottledDrink.FRESH_GUAVA_JUICE.toStringWithPrice() +
+                "\n[0] Cancel order");
+        while (true) {
+            int choice = Console.promptForInt("› Select: ", false);
+            switch (choice) { // Process selected menu option
+                case 1 -> drink = BottledDrink.WATER;
+                case 2 -> drink = BottledDrink.FRESH_GRAPE_JUICE;
+                case 3 -> drink = BottledDrink.FRESH_GUAVA_JUICE;
+                case 0 -> {
+                    confirmOrderCancellation(); //todo
+                    break;
+                }
+                default -> System.out.println("Invalid option, please try again.");
+            }
+        }
+        // todo add to order
     }
 
     private static void addIceCream() {

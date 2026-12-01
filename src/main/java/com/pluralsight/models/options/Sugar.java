@@ -1,7 +1,7 @@
 package com.pluralsight.models.options;
 
 public enum Sugar {
-   REGULAR("Regular Sugar"),
+   REGULAR("Regular Sugar (recommended)"),
     LESS("Less Sugar"),
     MINIMAL("Minimal Sugar"),
     NONE("No Sugar"),

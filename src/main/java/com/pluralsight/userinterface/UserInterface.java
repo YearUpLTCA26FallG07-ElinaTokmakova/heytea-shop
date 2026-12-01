@@ -103,7 +103,7 @@ public class UserInterface {
         if (orderCancelled) {
             return;
         }
-
+        Sugar sugar = selectSugar(); // Prompt for sugar option
     }
 
     /**
@@ -353,7 +353,8 @@ public class UserInterface {
                         case 7 -> topping = RegularTopping.GRAPEFRUIT_PULP;
                         case 8 -> topping = RegularTopping.GUAVA_JUICE;
                         case 9 -> topping = RegularTopping.COCONUT_MILK_JELLY;
-                        default -> {}
+                        default -> {
+                        }
                     }
                     if (topping == null) {
                         invalid = true;
@@ -373,23 +374,67 @@ public class UserInterface {
         }
     }
 
-        /**
-         * Select bottled drink flavor
-         *
-         */
-        private static void addBottledDrink () {
-        }
-
-        private static void addIceCream () {
-        }
-
-        private static void checkout () {
-        }
-
-        private static void confirmOrderCancellation() {
-            ;//todo
-            System.out.println("Order cancelled. ");
-            orderCancelled = true;
+    /**
+     * Prompts customer for premium topping – foam flavor
+     *
+     * @return
+     */
+    private static Sugar selectSugar() {
+        System.out.println("\nAdjust sugar amount for your tea:" +
+                "\n[1] " + Sugar.REGULAR +
+                "\n[2] " + Sugar.LESS +
+                "\n[3] " + Sugar.MINIMAL +
+                "\n[4] " + Sugar.NONE +
+                "\n[5] " + Sugar.EXTRA +
+                "\n[6] " + Sugar.SWEETENER +
+                "\n[0] Cancel order");
+        while (true) {
+            int choice = Console.promptForInt("› Select: ", false);
+            switch (choice) { // Process selected menu option
+                case 1 -> {
+                    return Sugar.REGULAR;
+                }
+                case 2 -> {
+                    return Sugar.LESS;
+                }
+                case 3 -> {
+                    return Sugar.MINIMAL;
+                }
+                case 4 -> {
+                    return Sugar.NONE;
+                }
+                case 5 -> {
+                    return Sugar.EXTRA;
+                }
+                case 6 -> {
+                    return Sugar.SWEETENER;
+                }
+                case 0 -> {
+                    confirmOrderCancellation(); //todo
+                    return null;
+                }
+                default -> System.out.println("Invalid option, please try again.");
+            }
         }
     }
+
+    /**
+     * Select bottled drink flavor
+     *
+     */
+    private static void addBottledDrink() {
+    }
+
+    private static void addIceCream() {
+    }
+
+    private static void checkout() {
+    }
+
+    private static void confirmOrderCancellation() {
+        ;//todo
+        System.out.println("Order cancelled. ");
+        orderCancelled = true;
+    }
+}
 

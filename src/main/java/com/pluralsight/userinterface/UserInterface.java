@@ -83,8 +83,9 @@ public class UserInterface {
         if (orderCancelled) {
             return;
         }
+        boolean extraMilk = false;
         if (milk != Milk.NONE) { // Prompt for extra milk only if milk was selected
-            boolean extraMilk = processExtraTopping("Would you like extra milk?");
+            extraMilk = processExtraTopping("Would you like extra milk?");
         }
         if (orderCancelled) {
             return;
@@ -93,17 +94,27 @@ public class UserInterface {
         if (orderCancelled) {
             return;
         }
+        boolean extraFoam = false;
         if (foam != PremiumTopping.NONE) { // Prompt for extra foam only if foam was selected
-            boolean extraFoam = processExtraTopping("Would you like extra foam?");
+            extraFoam = processExtraTopping("Would you like extra foam?");
         }
         if (orderCancelled) {
             return;
         }
-        List<RegularTopping> selectedToppings = addRegularToppings(); // Prompt for regular toppings
+        List<RegularTopping> regularToppings = addRegularToppings(); // Prompt for regular toppings
         if (orderCancelled) {
             return;
         }
         Sugar sugar = selectSugar(); // Prompt for sugar option
+        if (orderCancelled) {
+            return;
+        }
+        Ice ice = selectIce(); // Prompt for ice option
+        if (orderCancelled) {
+            return;
+        }
+        Tea tea = new Tea(size, base, milk, extraMilk, foam, extraFoam, regularToppings, sugar, ice); // Create a tea based on user inputs
+        System.out.println(tea.toString());
     }
 
     /**
@@ -375,7 +386,7 @@ public class UserInterface {
     }
 
     /**
-     * Prompts customer for premium topping – foam flavor
+     * Prompts customer for sugar amount
      *
      * @return
      */
@@ -408,6 +419,38 @@ public class UserInterface {
                 }
                 case 6 -> {
                     return Sugar.SWEETENER;
+                }
+                case 0 -> {
+                    confirmOrderCancellation(); //todo
+                    return null;
+                }
+                default -> System.out.println("Invalid option, please try again.");
+            }
+        }
+    }
+
+    /**
+     * Prompts customer for ice option
+     *
+     * @return
+     */
+    private static Ice selectIce() {
+        System.out.println("\nHow much ice would you like?" +
+                "\n[1] " + Ice.REGULAR +
+                "\n[2] " + Ice.LESS +
+                "\n[3] " + Ice.NONE +
+                "\n[0] Cancel order");
+        while (true) {
+            int choice = Console.promptForInt("› Select: ", false);
+            switch (choice) { // Process selected menu option
+                case 1 -> {
+                    return Ice.REGULAR;
+                }
+                case 2 -> {
+                    return Ice.LESS;
+                }
+                case 3 -> {
+                    return Ice.NONE;
                 }
                 case 0 -> {
                     confirmOrderCancellation(); //todo

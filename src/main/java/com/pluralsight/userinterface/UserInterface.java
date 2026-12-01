@@ -1,8 +1,9 @@
 package com.pluralsight.userinterface;
 
-import com.pluralsight.models.options.BaseTea;
-import com.pluralsight.models.options.Milk;
-import com.pluralsight.models.options.TeaSize;
+import com.pluralsight.models.options.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class UserInterface {
 
@@ -88,6 +89,11 @@ public class UserInterface {
         if (milk != Milk.NONE) { // Prompt for extra milk only if milk was selected
             boolean extraMilk = processExtraTopping("Would you like extra milk?");
         }
+        PremiumTopping foam = processPremiumTopping();
+        if (foam != PremiumTopping.NONE) { // Prompt for extra foam only if foam was selected
+            boolean extraFoam = processExtraTopping("Would you like extra foam?");
+        }
+        List<RegularTopping> regularToppings = new ArrayList<>();
     }
 
     /**
@@ -158,6 +164,11 @@ public class UserInterface {
         }
     }
 
+    /**
+     * Prompts customer for milk type
+     *
+     * @return
+     */
     private static Milk processMilk() {
         System.out.println("\nWhat kind of milk would you like?:" +
                 "\n[1] " + Milk.COCONUT +
@@ -191,6 +202,52 @@ public class UserInterface {
                 }
                 case 7 -> {
                     return Milk.NONE;
+                }
+                case 0 -> {
+                    confirmCancelOrder(); //todo
+                    return null;
+                }
+                default -> System.out.println("Invalid option, please try again.");
+            }
+        }
+    }
+
+    /**
+     * Prompts customer for premium topping – foam flavor
+     *
+     * @return
+     */
+    private static PremiumTopping processPremiumTopping() {
+        System.out.println("\nAdd our handcrafted cloud foam" +
+                "(Whipped cream cheese, cream, milk, and salt for a thick, rich, " +
+                "slightly salty-sweet foam):" +
+                "\n[1] " + PremiumTopping.ORIGINAL +
+                "\n[2] " + PremiumTopping.PISTACHIO +
+                "\n[3] " + PremiumTopping.PECAN +
+                "\n[4] " + PremiumTopping.STRAWBERRY +
+                "\n[5] " + PremiumTopping.GUAVA +
+                "\n[6] " + PremiumTopping.NONE +
+                "\n[0] Cancel order");
+        while (true) {
+            int choice = Console.promptForInt("› Select: ", false);
+            switch (choice) { // Process selected menu option
+                case 1 -> {
+                    return PremiumTopping.ORIGINAL;
+                }
+                case 2 -> {
+                    return PremiumTopping.PISTACHIO;
+                }
+                case 3 -> {
+                    return PremiumTopping.PECAN;
+                }
+                case 4 -> {
+                    return PremiumTopping.STRAWBERRY;
+                }
+                case 5 -> {
+                    return PremiumTopping.GUAVA;
+                }
+                case 6 -> {
+                    return PremiumTopping.NONE;
                 }
                 case 0 -> {
                     confirmCancelOrder(); //todo

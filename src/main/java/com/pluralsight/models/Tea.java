@@ -10,7 +10,7 @@ public class Tea implements Item {
     private BaseTea base;
     private Milk milk;
     private boolean extraMilk;
-    private List<PremiumTopping> premiumToppings;
+    private PremiumTopping foam;
     private boolean extraFoam;
     private List<RegularTopping> regularToppings;
     private Sugar sugar;
@@ -22,12 +22,12 @@ public class Tea implements Item {
     private BigDecimal pricePremiumTopping;
     private BigDecimal priceExtraFoam;
 
-    public Tea(TeaSize size, BaseTea base, Milk milk, boolean extraMilk, List<PremiumTopping> premiumToppings, boolean extraFoam, List<RegularTopping> regularToppings, Sugar sugar, Ice ice) {
+    public Tea(TeaSize size, BaseTea base, Milk milk, boolean extraMilk, PremiumTopping foam, boolean extraFoam, List<RegularTopping> regularToppings, Sugar sugar, Ice ice) {
         this.size = size;
         this.base = base;
         this.milk = milk;
         this.extraMilk = extraMilk;
-        this.premiumToppings = premiumToppings;
+        this.foam = foam;
         this.extraFoam = extraFoam;
         this.regularToppings = regularToppings;
         this.sugar = sugar;
@@ -72,12 +72,12 @@ public class Tea implements Item {
         this.extraMilk = extraMilk;
     }
 
-    public List<PremiumTopping> getPremiumToppings() {
-        return premiumToppings;
+    public PremiumTopping getFoam() {
+        return foam;
     }
 
-    public void setPremiumToppings(List<PremiumTopping> premiumToppings) {
-        this.premiumToppings = premiumToppings;
+    public void setFoam(PremiumTopping foam) {
+        this.foam = foam;
     }
 
     public boolean isExtraFoam() {

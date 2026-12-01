@@ -5,8 +5,8 @@ import com.pluralsight.models.options.*;
 import java.math.BigDecimal;
 import java.util.List;
 
-public class Drink implements Item {
-    private DrinkSize size;
+public class Tea implements Item {
+    private TeaSize size;
     private BaseTea base;
     private Milk milk;
     private boolean extraMilk;
@@ -22,7 +22,7 @@ public class Drink implements Item {
     private BigDecimal pricePremiumTopping;
     private BigDecimal priceExtraFoam;
 
-    public Drink(DrinkSize size, BaseTea base, Milk milk, boolean extraMilk, List<PremiumTopping> premiumToppings, boolean extraFoam, List<RegularTopping> regularToppings, Sugar sugar, Ice ice) {
+    public Tea(TeaSize size, BaseTea base, Milk milk, boolean extraMilk, List<PremiumTopping> premiumToppings, boolean extraFoam, List<RegularTopping> regularToppings, Sugar sugar, Ice ice) {
         this.size = size;
         this.base = base;
         this.milk = milk;
@@ -40,11 +40,11 @@ public class Drink implements Item {
         }
     }
 
-    public DrinkSize getSize() {
+    public TeaSize getSize() {
         return size;
     }
 
-    public void setSize(DrinkSize size) {
+    public void setSize(TeaSize size) {
         this.size = size;
     }
 

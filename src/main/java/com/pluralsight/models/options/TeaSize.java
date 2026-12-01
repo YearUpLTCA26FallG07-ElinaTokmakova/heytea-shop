@@ -1,6 +1,6 @@
 package com.pluralsight.models.options;
 
-public enum DrinkSize {
+public enum TeaSize {
     SMALL("Small (12oz / 355ml)"),
     MEDIUM("Medium (16oz / 475ml)"),
     LARGE("Large (20oz / 590ml)");
@@ -8,7 +8,7 @@ public enum DrinkSize {
     private final String label;
 
     // Constructor
-    DrinkSize(String label) {
+    TeaSize(String label) {
         this.label = label;
     }
 

@@ -1,9 +1,8 @@
 package com.pluralsight.userinterface;
 
-import com.pluralsight.models.Drink;
 import com.pluralsight.models.options.BaseTea;
-import com.pluralsight.models.options.DrinkSize;
 import com.pluralsight.models.options.Milk;
+import com.pluralsight.models.options.TeaSize;
 
 public class UserInterface {
 
@@ -11,18 +10,20 @@ public class UserInterface {
      * Displays home screen
      *
      */
+    public static boolean orderCancelled = false;
+
     public static void displayHomeScreen() {
-        int selectedOption;
+        int choice;
         do {
             System.out.println("""
                     \nWould you like to start a new order?
                     [1] New order
                     [0] Exit""");
-            selectedOption = Console.promptForInt(
+            choice = Console.promptForInt(
                     "› Select: ", false);
 
             //todo NullPointerException?? 
-            switch (selectedOption) { // Process selected menu option
+            switch (choice) { // Process selected menu option
                 case 1 -> displayOrderScreen();
                 case 0 -> {
                     System.out.println("\nThank you for stopping by! See you soon.");
@@ -31,14 +32,14 @@ public class UserInterface {
                 }
                 default -> System.out.println("Invalid option, please try again.");
             }
-        } while (selectedOption != 0);
+        } while (choice != 0);
     }
 
     /**
      * Displays order screen
      */
     private static void displayOrderScreen() {
-        int selectedOption;
+        orderCancelled = false;
         System.out.println("""
                 \nExplore our menu
                 [1] Tea drinks
@@ -46,19 +47,23 @@ public class UserInterface {
                 [3] Ice cream
                 [4] Checkout
                 [0] Cancel order""");
-        do {
-            selectedOption = Console.promptForInt(
-                    "› Select: ", false);
+        while (true) {
+            if (orderCancelled){ return; }
+                int choice = Console.promptForInt(
+                        "› Select: ", false);
 
-            switch (selectedOption) { // Process selected menu option
+            switch (choice) { // Process selected menu option
                 case 1 -> processAddTeaDrink();
                 case 2 -> processAddBottledDrink();
                 case 3 -> processAddIceCream();
                 case 4 -> processCheckout();
-                case 0 -> confirmCancelOrder();
+                case 0 -> {
+                    confirmCancelOrder();
+                    return;
+                }
                 default -> System.out.println("Invalid option, please try again.");
             }
-        } while (selectedOption != 0);
+        }
     }
 
     /**
@@ -66,49 +71,164 @@ public class UserInterface {
      *
      */
     private static void processAddTeaDrink() {
-        int selectedOption;
-        DrinkSize size;
-        BaseTea base;
-
-        // Prompt user for base tea flavor
-        System.out.println("\nWhat base tea flavor would you prefer?:" +
-                        "\n[1] " + BaseTea.OOLONG +
-                        "\n[2] " + BaseTea.JASMINE_GREEN +
-                        "\n[3] " + BaseTea.WHITE +
-                        "\n[4] " + BaseTea.BLACK +
-                "\n[0] Cancel order");
-        do {
-            selectedOption = Console.promptForInt(
-                    "› Select: ", false);
-            switch (selectedOption) { // Process selected menu option
-                case 1 -> base = BaseTea.OOLONG;
-                case 2 -> base = BaseTea.JASMINE_GREEN;
-                case 3 -> base = BaseTea.WHITE;
-                case 4 -> base = BaseTea.BLACK;
-                case 0 -> confirmCancelOrder();
-                default -> System.out.println("Invalid option, please try again.");
-            }
-        } while (selectedOption != 0);
-
-        // Prompt user for drink size
-        System.out.println("\nWhat drink size would you like? " +
-                        "\n[1] " + DrinkSize.SMALL +
-                        "\n[2] " + DrinkSize.MEDIUM +
-                        "\n[3] " + DrinkSize.LARGE +
-                "\n[0] Cancel order");
-        do {
-            selectedOption = Console.promptForInt(
-                    "› Select: ", false);
-            switch (selectedOption) { // Process selected menu option
-                case 1 -> size = DrinkSize.SMALL;
-                case 2 -> size = DrinkSize.MEDIUM;
-                case 3 -> size = DrinkSize.LARGE;
-                case 0 -> confirmCancelOrder();
-                default -> System.out.println("Invalid option, please try again.");
-            }
-        } while (selectedOption != 0);
-
+        TeaSize size = processTeaSize();
+        if (size == null) {
+            return;
+        }
+        BaseTea base = processBaseTea();
+        if (base == null) {
+            return;
+        }
+        Milk milk = processMilk();
+        if (milk == null) {
+            return;
+        }
+        if (milk != Milk.NONE) { // Prompt for extra milk only if milk was selected
+            boolean extraMilk = processExtraTopping("Would you like extra milk?");
+        }
         // Prompt user for milk
+    }
+
+    /**
+     * Prompts customer for drink size
+     *
+     * @return
+     */
+    private static TeaSize processTeaSize() {
+        System.out.println("\nWhat drink size would you like? " +
+                "\n[1] " + TeaSize.SMALL +
+                "\n[2] " + TeaSize.MEDIUM +
+                "\n[3] " + TeaSize.LARGE +
+                "\n[0] Cancel order");
+        while (true) {
+            int choice = Console.promptForInt("› Select: ", false);
+            switch (choice) { // Process selected menu option
+                case 1 -> {
+                    return TeaSize.SMALL;
+                }
+                case 2 -> {
+                    return TeaSize.MEDIUM;
+                }
+                case 3 -> {
+                    return TeaSize.LARGE;
+                }
+                case 0 -> {
+                    confirmCancelOrder(); //todo
+                    return null;
+                }
+                default -> System.out.println("Invalid option, please try again.");
+            }
+        }
+    }
+
+    /**
+     * Prompts customer for base tea flavor
+     *
+     * @return
+     */
+    private static BaseTea processBaseTea() {
+        orderCancelled = true;
+        System.out.println("\nWhat base tea flavor would you like?:" +
+                "\n[1] " + BaseTea.OOLONG +
+                "\n[2] " + BaseTea.JASMINE_GREEN +
+                "\n[3] " + BaseTea.WHITE +
+                "\n[4] " + BaseTea.BLACK +
+                "\n[0] Cancel order");
+        while (true) {
+            int choice = Console.promptForInt("› Select: ", false);
+            switch (choice) { // Process selected menu option
+                case 1 -> {
+                    return BaseTea.OOLONG;
+                }
+                case 2 -> {
+                    return BaseTea.JASMINE_GREEN;
+                }
+                case 3 -> {
+                    return BaseTea.WHITE;
+                }
+                case 4 -> {
+                    return BaseTea.BLACK;
+                }
+                case 0 -> {
+                    confirmCancelOrder(); //todo
+                    return null;
+                }
+                default -> System.out.println("Invalid option, please try again.");
+            }
+        }
+    }
+
+    private static Milk processMilk() {
+        System.out.println("\nWhat kind of milk would you like?:" +
+                "\n[1] " + Milk.COCONUT +
+                "\n[2] " + Milk.OAT +
+                "\n[3] " + Milk.ALMOND +
+                "\n[4] " + Milk.PISTACHIO +
+                "\n[5] " + Milk.SOY +
+                "\n[6] " + Milk.DAIRY +
+                "\n[7] " + Milk.NONE +
+                "\n[0] Cancel order");
+        while (true) {
+            int choice = Console.promptForInt("› Select: ", false);
+            switch (choice) { // Process selected menu option
+                case 1 -> {
+                    return Milk.COCONUT;
+                }
+                case 2 -> {
+                    return Milk.OAT;
+                }
+                case 3 -> {
+                    return Milk.ALMOND;
+                }
+                case 4 -> {
+                    return Milk.PISTACHIO;
+                }
+                case 5 -> {
+                    return Milk.SOY;
+                }
+                case 6 -> {
+                    return Milk.DAIRY;
+                }
+                case 7 -> {
+                    return Milk.NONE;
+                }
+                case 0 -> {
+                    confirmCancelOrder(); //todo
+                    return null;
+                }
+                default -> System.out.println("Invalid option, please try again.");
+            }
+        }
+    }
+
+    /**
+     * Prompts customer for extra topping amount
+     *
+     * @param text
+     * @return
+     */
+    private static boolean processExtraTopping(String text) {
+        System.out.printf("""
+                %n%s
+                [1] Yes
+                [2] No
+                [0] Cancel order
+                """, text);
+        while (true) {
+            int choice = Console.promptForInt("› Select: ", false);
+            switch (choice) {
+                case 1 -> {
+                    return true;
+                }
+                case 2 -> {
+                    return false;
+                }
+                case 0 -> {
+                    confirmCancelOrder();
+                    return false;
+                }
+            }
+        }
     }
 
     /**
@@ -124,7 +244,8 @@ public class UserInterface {
     private static void processCheckout() {
     }
 
-    private static void confirmCancelOrder() {
+    private static boolean confirmCancelOrder() {//todo
+        return orderCancelled = true;
     }
 }
 

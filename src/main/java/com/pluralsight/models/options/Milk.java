@@ -2,9 +2,9 @@ package com.pluralsight.models.options;
 
 public enum Milk {
     COCONUT("Coconut Milk"),
-    PISTACHIO("Pistachio Milk"),
     OAT("Oat Milk"),
     ALMOND("Almond Milk"),
+    PISTACHIO("Pistachio Milk"),
     SOY("Soy Milk"),
     DAIRY("Dairy Milk"),
     NONE("No Milk");

@@ -48,9 +48,11 @@ public class UserInterface {
                 [4] Checkout
                 [0] Cancel order""");
         while (true) {
-            if (orderCancelled){ return; }
-                int choice = Console.promptForInt(
-                        "› Select: ", false);
+            if (orderCancelled) {
+                return;
+            }
+            int choice = Console.promptForInt(
+                    "› Select: ", false);
 
             switch (choice) { // Process selected menu option
                 case 1 -> processAddTeaDrink();
@@ -72,21 +74,20 @@ public class UserInterface {
      */
     private static void processAddTeaDrink() {
         TeaSize size = processTeaSize();
-        if (size == null) {
+        if (orderCancelled) {
             return;
         }
         BaseTea base = processBaseTea();
-        if (base == null) {
+        if (orderCancelled) {
             return;
         }
         Milk milk = processMilk();
-        if (milk == null) {
+        if (orderCancelled) {
             return;
         }
         if (milk != Milk.NONE) { // Prompt for extra milk only if milk was selected
             boolean extraMilk = processExtraTopping("Would you like extra milk?");
         }
-        // Prompt user for milk
     }
 
     /**
@@ -127,7 +128,6 @@ public class UserInterface {
      * @return
      */
     private static BaseTea processBaseTea() {
-        orderCancelled = true;
         System.out.println("\nWhat base tea flavor would you like?:" +
                 "\n[1] " + BaseTea.OOLONG +
                 "\n[2] " + BaseTea.JASMINE_GREEN +
@@ -244,8 +244,9 @@ public class UserInterface {
     private static void processCheckout() {
     }
 
-    private static boolean confirmCancelOrder() {//todo
-        return orderCancelled = true;
+    private static void confirmCancelOrder() {//todo
+        System.out.println("Order cancelled. ");
+        orderCancelled = true;
     }
 }
 

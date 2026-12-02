@@ -2,7 +2,7 @@ package com.pluralsight.models.menu_items;
 
 import java.math.BigDecimal;
 
-public enum BottledDrink implements Item {
+public enum BottledDrink implements Side {
     WATER ("Water (12oz/355ml)", new BigDecimal("2.00")),
     FRESH_GRAPE_JUICE("Fresh Grape Juice (12oz/355ml)", new BigDecimal("4.00")),
     FRESH_GUAVA_JUICE("Fresh Guava Juice (12oz/355ml)", new BigDecimal("5.00"));

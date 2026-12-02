@@ -19,18 +19,18 @@ public class UserInterface {
     public static void displayHomeScreen() {
         int choice;
         do {
+            System.out.println("\nWould you like to start a new order?");
+            printDivider();
             System.out.println("""
-                    \nWould you like to start a new order?
                     [1] New order
                     [0] Exit""");
+            printDivider();
             choice = Console.promptForInteger("› Select: ", false);
             //todo NullPointerException?? 
             switch (choice) { // Process selected menu option
                 case 1 -> displayOrderScreen();
                 case 0 -> {
                     System.out.println("\nThank you for stopping by! See you soon.");
-//                    world.dispose(); // Closes the Turtle window //todo remove after
-//                    System.exit(0); // Terminates the JVM process
                 }
                 default -> System.out.println("Invalid option, please try again.");
             }
@@ -46,13 +46,15 @@ public class UserInterface {
             if (orderCancelled) {
                 return;
             }
+            System.out.println("\nExplore our menu");
+            printDivider();
             System.out.println("""
-                    \nExplore our menu
                     [1] Tea drinks
                     [2] Bottled drinks
                     [3] Ice cream
                     [4] Checkout
                     [0] Cancel order""");
+            printDivider();
             Integer choice = Console.promptForInteger("› Select: ", false);
             switch (choice) { // Process selected menu option
                 case 1 -> {
@@ -74,7 +76,7 @@ public class UserInterface {
                 }
                 case 0 -> {
                     confirmOrderCancellation();
-                    return;
+                    break;
                 }
                 default -> System.out.println("Invalid option, please try again.");
             }
@@ -146,22 +148,24 @@ public class UserInterface {
         } // Cancels this tea and returns to order screen
 
         Tea tea = new Tea(size, base, milk, extraMilk, foam, extraFoam, regularToppings, sugar, ice); // Create a tea based on user inputs
-        System.out.println(tea.toString());
+        order.addItem(tea);
+        System.out.println("Tea was added to your cart.");
     }
 
     /**
      * Prompts customer for extra topping amount
      *
-     * @param text
+     * @param
      * @return
      */
     private static Boolean selectExtraTopping(String text) {
-        System.out.printf("""
-                %n%s
+        System.out.printf("%n%s%n", text);
+        printDivider();
+        System.out.println("""
                 [1] Yes
                 [2] No
-                [0] Cancel tea & return to menu
-                """, text);
+                [0] Cancel tea & return to menu""");
+        printDivider();
         while (true) {
             int choice = Console.promptForInteger("› Select: ", false);
             switch (choice) {
@@ -184,8 +188,11 @@ public class UserInterface {
     private static List<RegularTopping> selectRegularToppings() {
         int maxToppings = 3;
         List<RegularTopping> selectedToppings = new ArrayList<>();
-        System.out.println("\nWould you like any toppings?" +
-                "\nYou can select up to 3 (e.g. 1, 3, 7):" +
+        System.out.println("""
+                \nWould you like any toppings?
+                You can select up to 3 (e.g. 1, 3, 7)""");
+        printDivider();
+        System.out.println(
                 "\n[1] " + RegularTopping.BROWN_SUGAR_BOBA +
                 "\n[2] " + RegularTopping.CRYSTAL_BOBA +
                 "\n[3] " + RegularTopping.SAGO_PEARLS +
@@ -197,6 +204,7 @@ public class UserInterface {
                 "\n[9] " + RegularTopping.COCONUT_MILK_JELLY +
                 "\n[10] No toppings" +
                 "\n[0] Cancel Order");
+        printDivider();
         while (true) {
             String input = Console.promptForString("› Select: ", false);
             if (input.isEmpty()) { // Prompt for input again if input is empty
@@ -253,8 +261,7 @@ public class UserInterface {
             case 7 -> topping = RegularTopping.GRAPEFRUIT_PULP;
             case 8 -> topping = RegularTopping.GUAVA_JUICE;
             case 9 -> topping = RegularTopping.COCONUT_MILK_JELLY;
-            default -> {
-            }
+            default -> {}
         }
         return topping;
     }
@@ -264,15 +271,14 @@ public class UserInterface {
      */
     private static void addSide(String header, Order order, Side[] options) {
         System.out.println("\n" + header);
-        System.out.println("-------------------------------------------");
+printDivider();
         for (int i = 0; i < options.length; i++) {
             System.out.println("[" + (i + 1) + "] " + options[i].toStringWithPrice()); // Print side options in format "[1] Water"
         }
-        System.out.println("""
-                [0] Return to menu
-                -------------------------------------------""");
+        System.out.println("[0] Return to menu");
+        printDivider();
 
-        while(true) {
+        while (true) {
             int choice = Console.promptForInteger("› Select: ", false);
             if (choice == 0) {
                 return;
@@ -291,13 +297,12 @@ public class UserInterface {
      */
     private static <T> T selectFromTeaOptions(String header, T[] teaOptions) {
         System.out.println("\n" + header); // Print header, for example "What tea size would you like?"
-        System.out.println("-------------------------------------------");
+printDivider();
         for (int i = 0; i < teaOptions.length; i++) { // Display all values in enum class
             System.out.println("[" + (i + 1) + "] " + teaOptions[i]); // Print menu option in format "[1] Small"
         }
-        System.out.println("""
-                [0] Cancel tea & return to menu
-                -------------------------------------------""");
+        System.out.println("[0] Cancel tea & return to menu");
+        printDivider();
 
         while (true) {
             int choice = Console.promptForInteger("› Select: ", false);
@@ -315,10 +320,35 @@ public class UserInterface {
     private static void checkout() {
     }
 
+    /**
+     * Confirms with customer whether they want to cancel current order
+     */
     private static void confirmOrderCancellation() {
-        //todo
-        System.out.println("Order cancelled. ");
-        orderCancelled = true;
+        System.out.println("\nAre you sure you want to cancel current order?");
+        printDivider();
+        System.out.println("""
+                [1] Confirm & cancel
+                [2] Continue ordering""");
+        printDivider();
+        while (true) {
+            int choice = Console.promptForInteger("› Select: ", false);
+            switch (choice) {
+                case 1 -> {
+                    orderCancelled = true;
+                    System.out.println("\nYour order was cancelled.");
+                    return;
+                }
+                case 2 -> {return;}
+                default -> System.out.println("Invalid option, please try again.");
+            }
+        }
+    }
+
+    /**
+     * Prints divider
+     */
+    private static void printDivider() {
+        System.out.println("----------------------------------------------");
     }
 }
 

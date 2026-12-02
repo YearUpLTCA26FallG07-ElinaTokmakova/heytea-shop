@@ -15,12 +15,12 @@ public enum IceCream implements Side{
 
     @Override
     public String toString() {
-        return this.label;
+        return this.label + " Ice Cream";
     }
 
     public String toStringWithPrice() {
         return String.format("""
-                %-30s $%.2f""", label, price);
+                %-36s $%.2f""", label, price);
     }
 
     @Override

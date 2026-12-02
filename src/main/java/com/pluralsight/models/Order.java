@@ -45,10 +45,8 @@ public class Order {
     public String toString() {
         StringBuilder details = new StringBuilder();
         for (int i = 0; i < items.size(); i++) {
-            if (i > 0) {
-                details.append(", ");
-            }
             details.append(items.get(i));
+            details.append("\n");
         }
         return details.toString();
     }

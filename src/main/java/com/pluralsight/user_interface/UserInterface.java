@@ -1,9 +1,9 @@
-package com.pluralsight.userinterface;
+package com.pluralsight.user_interface;
 
-import com.pluralsight.models.items.BottledDrink;
-import com.pluralsight.models.items.IceCream;
-import com.pluralsight.models.items.Tea;
-import com.pluralsight.models.options.*;
+import com.pluralsight.models.menu_items.BottledDrink;
+import com.pluralsight.models.menu_items.IceCream;
+import com.pluralsight.models.menu_items.Tea;
+import com.pluralsight.models.tea_options.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -476,7 +476,7 @@ public class UserInterface {
     }
 
     /**
-     * Select bottled drink
+     * Prompts customer to add bottled drink
      *
      */
     private static void addBottledDrink() {
@@ -510,6 +510,10 @@ public class UserInterface {
         // todo add to order
     }
 
+    /**
+     * Prompts customer to add ice cream
+     *
+     */
     private static void addIceCream() {
         IceCream iceCream;
         System.out.println(
@@ -536,6 +540,12 @@ public class UserInterface {
         // todo add to order
     }
 
+    /**
+     * Method to replace all separate enum methods
+     */
+    private static <T> T selectFromTeaOptions(String prompt, T[] teaOptions) {
+        return null;
+    }
     private static void checkout() {
     }
 

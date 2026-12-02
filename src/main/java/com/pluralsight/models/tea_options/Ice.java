@@ -1,4 +1,4 @@
-package com.pluralsight.models.options;
+package com.pluralsight.models.tea_options;
 
 public enum Ice {
     REGULAR("Regular Ice"),

@@ -1,6 +1,6 @@
-package com.pluralsight.models.items;
+package com.pluralsight.models.menu_items;
 
-import com.pluralsight.models.options.*;
+import com.pluralsight.models.tea_options.*;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

@@ -1,4 +1,4 @@
-package com.pluralsight.models.options;
+package com.pluralsight.models.tea_options;
 
 public enum RegularTopping {
     BROWN_SUGAR_BOBA("Brown Sugar Boba"),

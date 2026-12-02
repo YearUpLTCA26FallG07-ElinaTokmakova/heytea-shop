@@ -28,18 +28,41 @@ public class Console {
     }
 
     // Required user input for integer
-    public static Integer promptForInt(String prompt) {
-        return promptForInt(prompt, false);
+    public static Integer promptForInteger(String prompt) {
+        return promptForInteger(prompt, false);
     }
 
     // Skippable user input for integer
-    public static Integer promptForInt(String prompt, boolean skippable) {
+    public static Integer promptForInteger(String prompt, boolean skippable) {
         while (true) {
             System.out.print(prompt);
             String input = scanner.nextLine().trim();
             if (input.isEmpty()) {
                 if (skippable) { // If a field is skippable
                     return null;
+                } else {
+                    System.out.println("This field is required."); // If a field is unskippable
+                    continue;
+                }
+            }
+
+            try { // Convert string to integer
+                return Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a valid whole number.");
+            } catch (Exception e) {
+                System.out.println("Something went wrong. Please try again.");
+            }
+        }
+    }
+
+    public static int promptForInt(String prompt, boolean skippable, int defaultValue) {
+        while (true) {
+            System.out.print(prompt);
+            String input = scanner.nextLine().trim();
+            if (input.isEmpty()) {
+                if (skippable) { // If a field is skippable
+                    return defaultValue;
                 } else {
                     System.out.println("This field is required."); // If a field is unskippable
                     continue;

@@ -2,6 +2,7 @@ package com.pluralsight.user_interface;
 
 import com.pluralsight.models.menu_items.BottledDrink;
 import com.pluralsight.models.menu_items.IceCream;
+import com.pluralsight.models.menu_items.Item;
 import com.pluralsight.models.menu_items.Tea;
 import com.pluralsight.models.tea_options.*;
 
@@ -10,12 +11,12 @@ import java.util.List;
 
 public class UserInterface {
 
+    public static boolean orderCancelled = false;
+
     /**
      * Displays home screen
      *
      */
-    public static boolean orderCancelled = false;
-
     public static void displayHomeScreen() {
         int choice;
         do {
@@ -23,7 +24,7 @@ public class UserInterface {
                     \nWould you like to start a new order?
                     [1] New order
                     [0] Exit""");
-            choice = Console.promptForInt("› Select: ", false);
+            choice = Console.promptForInteger("› Select: ", false);
             //todo NullPointerException?? 
             switch (choice) { // Process selected menu option
                 case 1 -> displayOrderScreen();
@@ -47,13 +48,13 @@ public class UserInterface {
                 return;
             }
             System.out.println("""
-                \nExplore our menu
-                [1] Tea drinks
-                [2] Bottled drinks
-                [3] Ice cream
-                [4] Checkout
-                [0] Cancel order""");
-            int choice = Console.promptForInt("› Select: ", false);
+                    \nExplore our menu
+                    [1] Tea drinks
+                    [2] Bottled drinks
+                    [3] Ice cream
+                    [4] Checkout
+                    [0] Cancel order""");
+            Integer choice = Console.promptForInteger("› Select: ", false);
             switch (choice) { // Process selected menu option
                 case 1 -> {
                     addTeaDrink();
@@ -81,216 +82,71 @@ public class UserInterface {
     }
 
     /**
-     * Select and customize tea drink
+     * Customizes tea drink and adds it to order
      *
      */
     private static void addTeaDrink() {
-        TeaSize size = selectTeaSize(); // Prompt for tea size
-        if (orderCancelled) {
+        TeaSize size = selectFromTeaOptions(
+                "What drink size would you like?", TeaSize.values()); // Prompt for tea size
+        if (size == null) {
             return;
-        }
-        BaseTea base = selectBaseTea(); // Prompt for base tea flavor
-        if (orderCancelled) {
+        } // Cancels this tea and returns to order screen
+
+        BaseTea base = selectFromTeaOptions(
+                "What base tea flavor would you like?", BaseTea.values()); // Prompt for base tea flavor
+        if (base == null) {
             return;
-        }
-        Milk milk = selectMilk(); // Prompt for milk type
-        if (orderCancelled) {
+        } // Cancels this tea and returns to order screen
+
+        Milk milk = selectFromTeaOptions(
+                "Would you like any milk?", Milk.values()); // Prompt for milk type
+        if (milk == null) {
             return;
-        }
-        boolean extraMilk = false;
+        } // Cancels this tea and returns to order screen
+
+        Boolean extraMilk = false;
         if (milk != Milk.NONE) { // Prompt for extra milk only if milk was selected
             extraMilk = selectExtraTopping("Would you like extra milk?");
         }
-        if (orderCancelled) {
+        if (extraMilk == null) {
             return;
-        }
-        PremiumTopping foam = selectPremiumTopping(); // Prompt for premium topping
-        if (orderCancelled) {
+        } // Cancels this tea and returns to order screen
+
+        PremiumTopping foam = selectFromTeaOptions("""
+                Add our handcrafted cloud foam
+                (Whipped cream cheese, cream, milk, and salt
+                for a rich, slightly salty-sweet foam):""", PremiumTopping.values()); // Prompt for premium topping
+        if (foam == null) {
             return;
-        }
-        boolean extraFoam = false;
+        } // Cancels this tea and returns to order screen
+
+        Boolean extraFoam = false;
         if (foam != PremiumTopping.NONE) { // Prompt for extra foam only if foam was selected
             extraFoam = selectExtraTopping("Would you like extra foam?");
         }
+        if (extraFoam == null) {
+            return;
+        } // Cancels this tea and returns to order screen
+
+        List<RegularTopping> regularToppings = selectRegularToppings(); // Prompt for regular toppings
         if (orderCancelled) {
             return;
         }
-        List<RegularTopping> regularToppings = addRegularToppings(); // Prompt for regular toppings
-        if (orderCancelled) {
+
+        Sugar sugar = selectFromTeaOptions(
+                "Adjust sugar amount for your tea:", Sugar.values()); // Prompt for sugar option
+        if (sugar == null) {
             return;
-        }
-        Sugar sugar = selectSugar(); // Prompt for sugar option
-        if (orderCancelled) {
+        } // Cancels this tea and returns to order screen
+
+        Ice ice = selectFromTeaOptions(
+                "How much ice would you like?", Ice.values()); // Prompt for ice option
+        if (ice == null) {
             return;
-        }
-        Ice ice = selectIce(); // Prompt for ice option
-        if (orderCancelled) {
-            return;
-        }
+        } // Cancels this tea and returns to order screen
+
         Tea tea = new Tea(size, base, milk, extraMilk, foam, extraFoam, regularToppings, sugar, ice); // Create a tea based on user inputs
         System.out.println(tea.toString());
-    }
-
-    /**
-     * Prompts customer for drink size
-     *
-     * @return
-     */
-    private static TeaSize selectTeaSize() {
-        System.out.println("\nWhat drink size would you like? " +
-                "\n[1] " + TeaSize.SMALL +
-                "\n[2] " + TeaSize.MEDIUM +
-                "\n[3] " + TeaSize.LARGE +
-                "\n[0] Cancel order");
-        while (true) {
-            int choice = Console.promptForInt("› Select: ", false);
-            switch (choice) { // Process selected menu option
-                case 1 -> {
-                    return TeaSize.SMALL;
-                }
-                case 2 -> {
-                    return TeaSize.MEDIUM;
-                }
-                case 3 -> {
-                    return TeaSize.LARGE;
-                }
-                case 0 -> {
-                    confirmOrderCancellation(); //todo
-                    return null;
-                }
-                default -> System.out.println("Invalid option, please try again.");
-            }
-        }
-    }
-
-    /**
-     * Prompts customer for base tea flavor
-     *
-     * @return
-     */
-    private static BaseTea selectBaseTea() {
-        System.out.println("\nWhat base tea flavor would you like?:" +
-                "\n[1] " + BaseTea.OOLONG +
-                "\n[2] " + BaseTea.JASMINE_GREEN +
-                "\n[3] " + BaseTea.WHITE +
-                "\n[4] " + BaseTea.BLACK +
-                "\n[0] Cancel order");
-        while (true) {
-            int choice = Console.promptForInt("› Select: ", false);
-            switch (choice) { // Process selected menu option
-                case 1 -> {
-                    return BaseTea.OOLONG;
-                }
-                case 2 -> {
-                    return BaseTea.JASMINE_GREEN;
-                }
-                case 3 -> {
-                    return BaseTea.WHITE;
-                }
-                case 4 -> {
-                    return BaseTea.BLACK;
-                }
-                case 0 -> {
-                    confirmOrderCancellation(); //todo
-                    return null;
-                }
-                default -> System.out.println("Invalid option, please try again.");
-            }
-        }
-    }
-
-    /**
-     * Prompts customer for milk type
-     *
-     * @return
-     */
-    private static Milk selectMilk() {
-        System.out.println("\nWould you like any milk?:" +
-                "\n[1] " + Milk.COCONUT +
-                "\n[2] " + Milk.OAT +
-                "\n[3] " + Milk.ALMOND +
-                "\n[4] " + Milk.PISTACHIO +
-                "\n[5] " + Milk.SOY +
-                "\n[6] " + Milk.DAIRY +
-                "\n[7] " + Milk.NONE +
-                "\n[0] Cancel order");
-        while (true) {
-            int choice = Console.promptForInt("› Select: ", false);
-            switch (choice) { // Process selected menu option
-                case 1 -> {
-                    return Milk.COCONUT;
-                }
-                case 2 -> {
-                    return Milk.OAT;
-                }
-                case 3 -> {
-                    return Milk.ALMOND;
-                }
-                case 4 -> {
-                    return Milk.PISTACHIO;
-                }
-                case 5 -> {
-                    return Milk.SOY;
-                }
-                case 6 -> {
-                    return Milk.DAIRY;
-                }
-                case 7 -> {
-                    return Milk.NONE;
-                }
-                case 0 -> {
-                    confirmOrderCancellation(); //todo
-                    return null;
-                }
-                default -> System.out.println("Invalid option, please try again.");
-            }
-        }
-    }
-
-    /**
-     * Prompts customer for premium topping – foam flavor
-     *
-     * @return
-     */
-    private static PremiumTopping selectPremiumTopping() {
-        System.out.println("\nAdd our handcrafted cloud foam" +
-                "\n(Whipped cream cheese, cream, milk, and salt" +
-                "\nfor a rich, slightly salty-sweet foam):" +
-                "\n[1] " + PremiumTopping.ORIGINAL +
-                "\n[2] " + PremiumTopping.PISTACHIO +
-                "\n[3] " + PremiumTopping.PECAN +
-                "\n[4] " + PremiumTopping.STRAWBERRY +
-                "\n[5] " + PremiumTopping.GUAVA +
-                "\n[6] " + PremiumTopping.NONE +
-                "\n[0] Cancel order");
-        while (true) {
-            int choice = Console.promptForInt("› Select: ", false);
-            switch (choice) { // Process selected menu option
-                case 1 -> {
-                    return PremiumTopping.ORIGINAL;
-                }
-                case 2 -> {
-                    return PremiumTopping.PISTACHIO;
-                }
-                case 3 -> {
-                    return PremiumTopping.PECAN;
-                }
-                case 4 -> {
-                    return PremiumTopping.STRAWBERRY;
-                }
-                case 5 -> {
-                    return PremiumTopping.GUAVA;
-                }
-                case 6 -> {
-                    return PremiumTopping.NONE;
-                }
-                case 0 -> {
-                    confirmOrderCancellation(); //todo
-                    return null;
-                }
-                default -> System.out.println("Invalid option, please try again.");
-            }
-        }
     }
 
     /**
@@ -299,15 +155,15 @@ public class UserInterface {
      * @param text
      * @return
      */
-    private static boolean selectExtraTopping(String text) {
+    private static Boolean selectExtraTopping(String text) {
         System.out.printf("""
                 %n%s
                 [1] Yes
                 [2] No
-                [0] Cancel order
+                [0] Cancel tea & return to menu
                 """, text);
         while (true) {
-            int choice = Console.promptForInt("› Select: ", false);
+            int choice = Console.promptForInteger("› Select: ", false);
             switch (choice) {
                 case 1 -> {
                     return true;
@@ -316,8 +172,7 @@ public class UserInterface {
                     return false;
                 }
                 case 0 -> {
-                    confirmOrderCancellation();
-                    return false;
+                    return null;
                 }
             }
         }
@@ -326,7 +181,7 @@ public class UserInterface {
     /**
      * Prompts customer for regular toppings – up to 3 choices
      */
-    private static List<RegularTopping> addRegularToppings() {
+    private static List<RegularTopping> selectRegularToppings() {
         int maxToppings = 3;
         List<RegularTopping> selectedToppings = new ArrayList<>();
         System.out.println("\nWould you like any toppings?" +
@@ -400,82 +255,6 @@ public class UserInterface {
     }
 
     /**
-     * Prompts customer for sugar amount
-     *
-     * @return
-     */
-    private static Sugar selectSugar() {
-        System.out.println("\nAdjust sugar amount for your tea:" +
-                "\n[1] " + Sugar.REGULAR +
-                "\n[2] " + Sugar.LESS +
-                "\n[3] " + Sugar.MINIMAL +
-                "\n[4] " + Sugar.NONE +
-                "\n[5] " + Sugar.EXTRA +
-                "\n[6] " + Sugar.SWEETENER +
-                "\n[0] Cancel order");
-        while (true) {
-            int choice = Console.promptForInt("› Select: ", false);
-            switch (choice) { // Process selected menu option
-                case 1 -> {
-                    return Sugar.REGULAR;
-                }
-                case 2 -> {
-                    return Sugar.LESS;
-                }
-                case 3 -> {
-                    return Sugar.MINIMAL;
-                }
-                case 4 -> {
-                    return Sugar.NONE;
-                }
-                case 5 -> {
-                    return Sugar.EXTRA;
-                }
-                case 6 -> {
-                    return Sugar.SWEETENER;
-                }
-                case 0 -> {
-                    confirmOrderCancellation(); //todo
-                    return null;
-                }
-                default -> System.out.println("Invalid option, please try again.");
-            }
-        }
-    }
-
-    /**
-     * Prompts customer for ice option
-     *
-     * @return
-     */
-    private static Ice selectIce() {
-        System.out.println("\nHow much ice would you like?" +
-                "\n[1] " + Ice.REGULAR +
-                "\n[2] " + Ice.LESS +
-                "\n[3] " + Ice.NONE +
-                "\n[0] Go back");
-        while (true) {
-            int choice = Console.promptForInt("› Select: ", false);
-            switch (choice) { // Process selected menu option
-                case 1 -> {
-                    return Ice.REGULAR;
-                }
-                case 2 -> {
-                    return Ice.LESS;
-                }
-                case 3 -> {
-                    return Ice.NONE;
-                }
-                case 0 -> {
-                    confirmOrderCancellation(); //todo
-                    return null;
-                }
-                default -> System.out.println("Invalid option, please try again.");
-            }
-        }
-    }
-
-    /**
      * Prompts customer to add bottled drink
      *
      */
@@ -483,13 +262,13 @@ public class UserInterface {
         BottledDrink drink;
         System.out.println(
                 "\n── Bottled Drinks (12oz | 355ml) ──────────" +
-                "\n[1] " + BottledDrink.WATER.toStringWithPrice() +
-                "\n[2] " + BottledDrink.FRESH_GRAPE_JUICE.toStringWithPrice() +
-                "\n[3] " + BottledDrink.FRESH_GUAVA_JUICE.toStringWithPrice() +
-                "\n[0] Go back" +
-                "\n───────────────────────────────────────────");
+                        "\n[1] " + BottledDrink.WATER.toStringWithPrice() +
+                        "\n[2] " + BottledDrink.FRESH_GRAPE_JUICE.toStringWithPrice() +
+                        "\n[3] " + BottledDrink.FRESH_GUAVA_JUICE.toStringWithPrice() +
+                        "\n[0] Cancel" +
+                        "\n───────────────────────────────────────────");
         while (true) {
-            int choice = Console.promptForInt("› Select: ", false);
+            int choice = Console.promptForInteger("› Select: ", false);
             switch (choice) { // Process selected menu option
                 case 1 -> {
                     drink = BottledDrink.WATER;
@@ -503,7 +282,9 @@ public class UserInterface {
                     drink = BottledDrink.FRESH_GUAVA_JUICE;
                     return;
                 }
-                case 0 -> {return;}
+                case 0 -> {
+                    return;
+                }
                 default -> System.out.println("Invalid option, please try again.");
             }
         }
@@ -520,10 +301,10 @@ public class UserInterface {
                 "\n── Ice Cream (5oz | 140g) ───────────" +
                         "\n[1] " + IceCream.JASMINE_VANILLA.toStringWithPrice() +
                         "\n[2] " + IceCream.SALTED_CREAM_BLACK_TEA.toStringWithPrice() +
-                        "\n[0] Go back" +
+                        "\n[0] Cancel" +
                         "\n───────────────────────────────────────────");
         while (true) {
-            int choice = Console.promptForInt("› Select: ", false);
+            int choice = Console.promptForInteger("› Select: ", false);
             switch (choice) { // Process selected menu option
                 case 1 -> {
                     iceCream = IceCream.JASMINE_VANILLA;
@@ -533,7 +314,9 @@ public class UserInterface {
                     iceCream = IceCream.SALTED_CREAM_BLACK_TEA;
                     return;
                 }
-                case 0 -> {return;}
+                case 0 -> {
+                    return;
+                }
                 default -> System.out.println("Invalid option, please try again.");
             }
         }
@@ -541,11 +324,51 @@ public class UserInterface {
     }
 
     /**
+     * Adds bottled drink or ice cream to order
+     *
+     * @param header
+     * @param Item[] options
+     * @param <T>
+     * @return
+     */
+    private static <T extends Item> T addSide(String header, Item[] options) {
+        System.out.println("\n" + header);
+        System.out.println("\n───────────────────────────────────────────");
+        for (int i = 0; i < options.length; i++) {
+            System.out.println("[" + (i + 1) + "] " + options[i]); // Print side options in format "[1] Water"
+        }
+        System.out.println("""
+                [0] Return to menu
+                ───────────────────────────────────────────""");
+        return options;
+    }
+
+    /**
      * Method to replace all separate enum methods
      */
-    private static <T> T selectFromTeaOptions(String prompt, T[] teaOptions) {
-        return null;
+    private static <T> T selectFromTeaOptions(String header, T[] teaOptions) {
+        System.out.println("\n" + header); // Print header, for example "What tea size would you like?"
+        System.out.println("\n───────────────────────────────────────────");
+        for (int i = 0; i < teaOptions.length; i++) { // Display all values in enum class
+            System.out.println("[" + (i + 1) + "] " + teaOptions[i]); // Print menu option in format "[1] Small"
+        }
+        System.out.println("""
+                [0] Cancel tea & return to menu
+                ───────────────────────────────────────────""");
+
+        while (true) {
+            int choice = Console.promptForInteger("› Select: ", false);
+            if (choice == 0) {
+                return null;
+            } else if (choice > 0
+                    && choice <= teaOptions.length) {
+                return teaOptions[choice - 1]; // If customer selects [1], 1st value index is [0]
+            } else {
+                System.out.println("Invalid option, please try again.");
+            }
+        }
     }
+
     private static void checkout() {
     }
 

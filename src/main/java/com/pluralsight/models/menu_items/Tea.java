@@ -188,6 +188,14 @@ public class Tea implements Item {
 
     @Override
     public String toString() {
-        return super.toString();
+        return "Tea" +
+                "\n" + getSize() +
+                "\n" + getMilk() +
+                "\n" + isExtraMilk() +
+                "\n" + getFoam() +
+                "\n" + isExtraFoam() +
+                "\n" + getRegularToppings() +
+                "\n" + getSugar() +
+                "\n" + getIce();
     }
 }

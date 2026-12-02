@@ -11,35 +11,23 @@ public class Tea implements Item {
     private BaseTea base;
     private Milk milk;
     private boolean extraMilk;
-    private PremiumTopping foam;
+    private PremiumTopping premiumTopping;
     private boolean extraFoam;
     private List<RegularTopping> regularToppings;
     private Sugar sugar;
     private Ice ice;
-    private BigDecimal priceBase;
-    private BigDecimal priceMilk;
-    private BigDecimal priceExtraMilk;
-    private BigDecimal priceRegularTopping;
-    private BigDecimal pricePremiumTopping;
-    private BigDecimal priceExtraFoam;
     private final int maxRegularToppings = 3; // Up to 3 regular toppings for one Tea
 
-    public Tea(TeaSize size, BaseTea base, Milk milk, boolean extraMilk, PremiumTopping foam, boolean extraFoam, List<RegularTopping> regularToppings, Sugar sugar, Ice ice) {
+    public Tea(TeaSize size, BaseTea base, Milk milk, boolean extraMilk, PremiumTopping premiumTopping, boolean extraFoam, List<RegularTopping> regularToppings, Sugar sugar, Ice ice) {
         this.size = size;
         this.base = base;
         this.milk = milk;
         this.extraMilk = extraMilk;
-        this.foam = foam;
+        this.premiumTopping = premiumTopping;
         this.extraFoam = extraFoam;
         this.regularToppings = new ArrayList<>();
         this.sugar = sugar;
         this.ice = ice;
-        switch (size) {
-            case SMALL -> this.priceBase = new BigDecimal("4.00");
-            case MEDIUM -> this.priceBase = new BigDecimal("4.75");
-            case LARGE -> this.priceBase = new BigDecimal("5.50");
-            default -> throw new IllegalStateException("Something went wrong.");
-        }
     }
 
     public TeaSize getSize() {
@@ -75,11 +63,11 @@ public class Tea implements Item {
     }
 
     public PremiumTopping getFoam() {
-        return foam;
+        return premiumTopping;
     }
 
-    public void setFoam(PremiumTopping foam) {
-        this.foam = foam;
+    public void setFoam(PremiumTopping premiumTopping) {
+        this.premiumTopping = premiumTopping;
     }
 
     public boolean isExtraFoam() {
@@ -114,59 +102,11 @@ public class Tea implements Item {
         this.ice = ice;
     }
 
-    public BigDecimal getPriceBase() {
-        return priceBase;
-    }
-
-    public void setPriceBase(BigDecimal priceBase) {
-        this.priceBase = priceBase;
-    }
-
-    public BigDecimal getPriceMilk() {
-        return priceMilk;
-    }
-
-    public void setPriceMilk(BigDecimal priceMilk) {
-        this.priceMilk = priceMilk;
-    }
-
-    public BigDecimal getPriceExtraMilk() {
-        return priceExtraMilk;
-    }
-
-    public void setPriceExtraMilk(BigDecimal priceExtraMilk) {
-        this.priceExtraMilk = priceExtraMilk;
-    }
-
-    public BigDecimal getPriceRegularTopping() {
-        return priceRegularTopping;
-    }
-
-    public void setPriceRegularTopping(BigDecimal priceRegularTopping) {
-        this.priceRegularTopping = priceRegularTopping;
-    }
-
-    public BigDecimal getPricePremiumTopping() {
-        return pricePremiumTopping;
-    }
-
-    public void setPricePremiumTopping(BigDecimal pricePremiumTopping) {
-        this.pricePremiumTopping = pricePremiumTopping;
-    }
-
-    public BigDecimal getPriceExtraFoam() {
-        return priceExtraFoam;
-    }
-
-    public void setPriceExtraFoam(BigDecimal priceExtraFoam) {
-        this.priceExtraFoam = priceExtraFoam;
-    }
-
     /**
      * Adds toppings to a list
      */
-    public boolean addRegularTopping(RegularTopping topping) {
-        if (topping == null) {
+    public boolean addRegularTopping(RegularTopping regularTopping) {
+        if (regularTopping == null) {
             return false;
         }
         if (this.regularToppings == null) {
@@ -175,10 +115,10 @@ public class Tea implements Item {
         if (this.regularToppings.size() >= maxRegularToppings) {
             return false;
         }
-        if (this.regularToppings.contains(topping)) {
+        if (this.regularToppings.contains(regularTopping)) {
             return false;
         }
-        return this.regularToppings.add(topping);
+        return this.regularToppings.add(regularTopping);
     }
 
     @Override

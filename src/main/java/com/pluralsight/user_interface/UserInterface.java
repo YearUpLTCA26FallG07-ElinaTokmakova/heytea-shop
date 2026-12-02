@@ -114,23 +114,23 @@ public class UserInterface {
             return;
         } // Cancels this tea and returns to order screen
 
-        PremiumTopping foam = selectFromTeaOptions("""
-                Add our handcrafted cloud foam
+        PremiumTopping premiumTopping = selectFromTeaOptions("""
+                Add our handcrafted cloud premiumTopping
                 (Whipped cream cheese, cream, milk, and salt
-                for a rich, slightly salty-sweet foam):""", PremiumTopping.values()); // Prompt for premium topping
-        if (foam == null) {
+                for a rich, slightly salty-sweet premiumTopping):""", PremiumTopping.values()); // Prompt for premium topping
+        if (premiumTopping == null) {
             return;
         } // Cancels this tea and returns to order screen
 
         Boolean extraFoam = false;
-        if (foam != PremiumTopping.NONE) { // Prompt for extra foam only if foam was selected
-            extraFoam = selectExtraTopping("Would you like extra foam?");
+        if (premiumTopping != PremiumTopping.NONE) { // Prompt for extra premiumTopping only if premiumTopping was selected
+            extraFoam = selectExtraTopping("Would you like extra premiumTopping?");
         }
         if (extraFoam == null) {
             return;
         } // Cancels this tea and returns to order screen
 
-        List<RegularTopping> regularToppings = selectRegularToppings(); // Prompt for regular toppings
+        List<RegularTopping> regularToppings = selectRegularToppings(); // Prompt for regular regularToppings
         if (orderCancelled) {
             return;
         }
@@ -147,7 +147,7 @@ public class UserInterface {
             return;
         } // Cancels this tea and returns to order screen
 
-        Tea tea = new Tea(size, base, milk, extraMilk, foam, extraFoam, regularToppings, sugar, ice); // Create a tea based on user inputs
+        Tea tea = new Tea(size, base, milk, extraMilk, premiumTopping, extraFoam, regularToppings, sugar, ice); // Create a tea based on user inputs
         order.addItem(tea);
         System.out.println("Tea was added to your cart.");
     }
@@ -183,13 +183,13 @@ public class UserInterface {
     }
 
     /**
-     * Prompts customer for regular toppings – up to 3 choices
+     * Prompts customer for regular regularToppings – up to 3 choices
      */
     private static List<RegularTopping> selectRegularToppings() {
         int maxToppings = 3;
-        List<RegularTopping> selectedToppings = new ArrayList<>();
+        List<RegularTopping> selectedRegularToppings = new ArrayList<>();
         System.out.println("""
-                \nWould you like any toppings?
+                \nWould you like any regularToppings?
                 You can select up to 3 (e.g. 1, 3, 7)""");
         printDivider();
         System.out.println(
@@ -202,7 +202,7 @@ public class UserInterface {
                 "\n[7] " + RegularTopping.GRAPEFRUIT_PULP +
                 "\n[8] " + RegularTopping.GUAVA_JUICE +
                 "\n[9] " + RegularTopping.COCONUT_MILK_JELLY +
-                "\n[10] No toppings" +
+                "\n[10] No regularToppings" +
                 "\n[0] Cancel Order");
         printDivider();
         while (true) {
@@ -218,7 +218,7 @@ public class UserInterface {
             }
             String[] choices = input.split(","); // Split user input
             if (choices.length > maxToppings) {
-                System.out.println("Please select up to 3 toppings.");
+                System.out.println("Please select up to 3 regularToppings.");
                 continue;
             }
             boolean invalid = false; // Used for prompting customer again in case some choice was invalid
@@ -229,12 +229,12 @@ public class UserInterface {
                     break;
                 }
                 try {
-                    RegularTopping topping = getTopping(c);
-                    if (topping == null) {
+                    RegularTopping regularTopping = getTopping(c);
+                    if (regularTopping == null) {
                         invalid = true;
                         break; // Exits "for" loop, prompts "while" again
                     }
-                    selectedToppings.add(topping);
+                    selectedRegularToppings.add(regularTopping);
                 } catch (Exception e) {
                     invalid = true;
                     break;
@@ -244,26 +244,26 @@ public class UserInterface {
                 System.out.println("Invalid option, please try again.");
                 continue;
             }
-            return selectedToppings;
+            return selectedRegularToppings;
         }
     }
 
     private static RegularTopping getTopping(String c) {
         int choice = Integer.parseInt(c);
-        RegularTopping topping = null;
+        RegularTopping regularTopping = null;
         switch (choice) { // Process selected topping
-            case 1 -> topping = RegularTopping.BROWN_SUGAR_BOBA;
-            case 2 -> topping = RegularTopping.CRYSTAL_BOBA;
-            case 3 -> topping = RegularTopping.SAGO_PEARLS;
-            case 4 -> topping = RegularTopping.MANGO_PUREE;
-            case 5 -> topping = RegularTopping.STRAWBERRY_PUREE;
-            case 6 -> topping = RegularTopping.GREEN_GRAPE_PUREE;
-            case 7 -> topping = RegularTopping.GRAPEFRUIT_PULP;
-            case 8 -> topping = RegularTopping.GUAVA_JUICE;
-            case 9 -> topping = RegularTopping.COCONUT_MILK_JELLY;
+            case 1 -> regularTopping = RegularTopping.BROWN_SUGAR_BOBA;
+            case 2 -> regularTopping = RegularTopping.CRYSTAL_BOBA;
+            case 3 -> regularTopping = RegularTopping.SAGO_PEARLS;
+            case 4 -> regularTopping = RegularTopping.MANGO_PUREE;
+            case 5 -> regularTopping = RegularTopping.STRAWBERRY_PUREE;
+            case 6 -> regularTopping = RegularTopping.GREEN_GRAPE_PUREE;
+            case 7 -> regularTopping = RegularTopping.GRAPEFRUIT_PULP;
+            case 8 -> regularTopping = RegularTopping.GUAVA_JUICE;
+            case 9 -> regularTopping = RegularTopping.COCONUT_MILK_JELLY;
             default -> {}
         }
-        return topping;
+        return regularTopping;
     }
 
     /**

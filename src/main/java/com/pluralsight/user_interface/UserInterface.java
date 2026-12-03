@@ -1,6 +1,7 @@
 package com.pluralsight.user_interface;
 
 import com.pluralsight.models.Order;
+import com.pluralsight.models.Receipt;
 import com.pluralsight.models.menu_items.*;
 import com.pluralsight.models.tea_options.*;
 
@@ -72,7 +73,7 @@ public class UserInterface {
                     break;
                 }
                 case 4 -> {
-                    viewCart();
+                    displayCurrentOrder("Your cart");
                     break;
                 }
                 case 5 -> {
@@ -344,11 +345,11 @@ public class UserInterface {
      * Cart Screen:
      * Displays all added items, their prices, and total price in current order
      */
-    private static void viewCart() {
-        System.out.println("\nYour cart");
+    private static void displayCurrentOrder(String header) {
+        System.out.println(header);
         printDivider();
         if(order.getAllItems().isEmpty()) {
-            System.out.println("You didn't add anything to cart yet.");
+            System.out.println("You didn't add any items yet.");
         } else {
             System.out.println(order.getAllItems());
         }
@@ -358,7 +359,9 @@ public class UserInterface {
     }
 
     private static void checkout() {
+        displayCurrentOrder("Checkout");
         System.out.println("Your order is paid.");
+        Receipt.saveReceipt(order);
     }
 
     /**

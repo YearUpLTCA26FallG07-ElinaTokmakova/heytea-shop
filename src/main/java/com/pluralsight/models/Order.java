@@ -3,17 +3,19 @@ package com.pluralsight.models;
 import com.pluralsight.models.menu_items.Item;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class Order {
     private List<Item> items;
+    private LocalDateTime timePlaced;
 //    private int orderNumber; // todo orderNumber as String = txt fileName = timeOrderSaved
     // todo OrderTracker class
 
 
-    public Order(List<Item> items, int orderNumber) {
+    public Order(List<Item> items, LocalDateTime timePlaced) {
         this.items = items;
-//        this.orderNumber = orderNumber;
+        this.timePlaced = LocalDateTime.now();
     }
 
     public List<Item> getItems() {
@@ -24,7 +26,15 @@ public class Order {
         this.items = items;
     }
 
-//    public int getOrderNumber() {
+    public LocalDateTime getTimePlaced() {
+        return timePlaced;
+    }
+
+    public void setTimePlaced(LocalDateTime timePlaced) {
+        this.timePlaced = timePlaced;
+    }
+
+    //    public int getOrderNumber() {
 //        return orderNumber;
 //    }
 //
@@ -49,6 +59,7 @@ public class Order {
      */
     public String getAllItems() {
         StringBuilder allItems = new StringBuilder();
+
         for (int i = 0; i < items.size(); i++) {
             allItems.append(items.get(i).toStringWithPrice());
 

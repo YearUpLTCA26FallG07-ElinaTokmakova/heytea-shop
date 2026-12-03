@@ -348,21 +348,25 @@ public class UserInterface {
     private static void displayCurrentOrder(String header) {
         System.out.println(header);
         printDivider();
-        if(order.getAllItems().isEmpty()) {
+        if (order.toString().isEmpty()) {
             System.out.println("You didn't add any items yet.");
         } else {
-            System.out.println(order.getAllItems());
+            System.out.println(order.toString());
         }
         printDivider();
-        System.out.printf("%-40s $%.2f", "TOTAL", order.getTotalOrderPrice());
-        System.out.println(); // Extra line needed after printf
+        System.out.println(order.formatTotalOrderPrice());
     }
 
     private static void checkout() {
-        displayCurrentOrder("Checkout");
-        System.out.println("Your order is paid.");
+        displayCurrentOrder("\nCheckout");
+        Receipt.saveReceipt(order);
+        System.out.println("""
+                
+                Your order is paid.
+                Your receipt is saved to receipts folder.""");
         Receipt.saveReceipt(order);
     }
+
 
     /**
      * Confirm Order Cancellation Screen

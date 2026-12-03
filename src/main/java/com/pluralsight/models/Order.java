@@ -57,7 +57,7 @@ public class Order {
     /**
      * @return
      */
-    public String getAllItems() {
+    public String toString() {
         StringBuilder allItems = new StringBuilder();
 
         for (int i = 0; i < items.size(); i++) {
@@ -71,11 +71,16 @@ public class Order {
         return allItems.toString();
     }
 
+
     public BigDecimal getTotalOrderPrice() {
         BigDecimal total = BigDecimal.ZERO;
         for (Item item : items) {
             total = total.add(item.getTotalPrice());
         }
         return total;
+    }
+
+    public String formatTotalOrderPrice() {
+        return String.format("%-39s%7s", "TOTAL", String.format("$%.2f", getTotalOrderPrice()));
     }
 }

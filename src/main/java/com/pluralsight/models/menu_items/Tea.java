@@ -125,23 +125,23 @@ public class Tea implements Item {
     public String toStringWithPrice() {
         StringBuilder tea = new StringBuilder();
 
-        // Display title and base price (size) option
-        tea.append(String.format("%-40s $%.2f", "Custom Tea", getTotalPrice()));
+        // Display title
+        tea.append("Custom Tea");
         tea.append(String.format("%n  %-36s", getSize()));
 
         // Check whether to display milk and extra milk options
         if (milk != Milk.NONE) {
-            tea.append(String.format("%n  %-36s+$%.2f", getMilk(), size.getPriceMilk()));
+            tea.append(String.format("%n  %-37s%7s", getMilk(), String.format("$%.2f", size.getPriceMilk())));
             if (extraMilk) {
-                tea.append(String.format("%n  %-36s+$%.2f", "Extra milk", size.getPriceExtraMilk()));
+                tea.append(String.format("%n  %-37s%7s", "Extra milk", String.format("$%.2f", size.getPriceExtraMilk())));
             }
         }
 
         // Check whether to display foam and extra foam options
         if (premiumTopping != PremiumTopping.NONE) {
-            tea.append(String.format("%n  %-36s+$%.2f", getFoam(), size.getPricePremiumTopping()));
+            tea.append(String.format("%n  %-37s%7s", getFoam(), String.format("$%.2f", size.getPricePremiumTopping())));
             if (extraFoam) {
-                tea.append(String.format("%n  %-36s+$%.2f", "Extra foam", size.getPriceExtraPremiumTopping()));
+                tea.append(String.format("%n  %-37s%7s", "Extra foam", String.format("$%.2f", size.getPriceExtraPremiumTopping())));
             }
         }
 
@@ -165,6 +165,7 @@ public class Tea implements Item {
 
     /**
      * Returns total price
+     *
      * @return BigDecimal total price
      */
     @Override
@@ -182,7 +183,7 @@ public class Tea implements Item {
         }
 
         // Check to add premium topping price
-        if (premiumTopping!= PremiumTopping.NONE) {
+        if (premiumTopping != PremiumTopping.NONE) {
             total = total.add(size.getPricePremiumTopping());
 
             // Check to add extra premium price
@@ -192,5 +193,5 @@ public class Tea implements Item {
         }
 
         return total;
-        }
     }
+}

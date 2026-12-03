@@ -16,7 +16,6 @@ public class Tea implements Item {
     private List<RegularTopping> regularToppings;
     private Sugar sugar;
     private Ice ice;
-    private final int maxRegularToppings = 3; // Up to 3 regular toppings for one Tea
 
     public Tea(TeaSize size, BaseTea base, Milk milk, boolean extraMilk, PremiumTopping premiumTopping, boolean extraFoam, List<RegularTopping> regularToppings, Sugar sugar, Ice ice) {
         this.size = size;
@@ -112,6 +111,8 @@ public class Tea implements Item {
         if (this.regularToppings == null) {
             this.regularToppings = new ArrayList<>();
         }
+        // There can be up to 3 regular toppings for one Tea
+        int maxRegularToppings = 3;
         if (this.regularToppings.size() >= maxRegularToppings) {
             return false;
         }
@@ -125,17 +126,31 @@ public class Tea implements Item {
     public String toString() {
         StringBuilder tea = new StringBuilder();
 
-        // Add title and base price
+        // Display title and base price (size) option
         tea.append("Custom Tea");
-        tea.append(String.format("%n  %-32s", getSize()));
+        tea.append(String.format("%n  %-36s", getSize()));
 
-        // Check whether to display milk
+        // Check whether to display milk and extra milk options
         if (milk != Milk.NONE) {
-            tea.append(String.format("%n  %-32s+$%.2f", getMilk(), size.getPriceMilk()));
+            tea.append(String.format("%n  %-36s+$%.2f", getMilk(), size.getPriceMilk()));
             if (extraMilk) {
-                tea.append(String.format("%n  %-32s+$%.2f", "Extra milk", size.getPriceExtraMilk()));
+                tea.append(String.format("%n  %-36s+$%.2f", "Extra milk", size.getPriceExtraMilk()));
             }
         }
+
+        // Check whether to display foam and extra foam options
+        if (premiumTopping != PremiumTopping.NONE) {
+            tea.append(String.format("%n  %-36s+$%.2f", getFoam(), size.getPricePremiumTopping()));
+            if (extraFoam) {
+                tea.append(String.format("%n  %-36s+$%.2f", "Extra foam", size.getPriceExtraPremiumTopping()));
+            }
+        }
+
+        // Display sugar option
+        tea.append(String.format("%n  %s", sugar));
+
+        // Display ice option
+        tea.append(String.format("%n  %s", ice));
         return tea.toString();
 //        return String.format("""
 //                Custom Tea
@@ -158,7 +173,7 @@ public class Tea implements Item {
     }
 
     @Override
-    public BigDecimal getPrice() {
+    public BigDecimal getTotalPrice() {
         return size.getPriceBase()
                 .add(size.getPriceMilk())
                 .add(size.getPriceExtraMilk())

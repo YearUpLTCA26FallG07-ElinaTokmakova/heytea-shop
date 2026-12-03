@@ -20,7 +20,7 @@ public class UserInterface {
     public static void displayHomeScreen() {
         int choice;
         do {
-            System.out.println("\nWould you like to start a new order?");
+            System.out.println("\nWelcome to HeyTea!");
             printDivider();
             System.out.println("""
                     [1] Start new order
@@ -136,7 +136,7 @@ public class UserInterface {
         } // Cancels this tea and returns to order screen
 
         List<RegularTopping> regularToppings = selectRegularToppings(); // Prompt for regular regularToppings
-        if (orderCancelled) {
+        if (regularToppings == null) {
             return;
         }
 
@@ -209,7 +209,7 @@ public class UserInterface {
                         "\n[8] " + RegularTopping.GUAVA_JUICE +
                         "\n[9] " + RegularTopping.COCONUT_MILK_JELLY +
                         "\n[10] No toppings" +
-                        "\n[0] Cancel Order");
+                        "\n[0] Cancel tea & return to menu\"");
         printDivider();
         while (true) {
             String input = Console.promptForString("› Select: ", false);
@@ -217,7 +217,6 @@ public class UserInterface {
                 System.out.println("Please enter a valid menu option.");
                 continue;
             } else if (input.equals("0")) {
-                confirmOrderCancellation();
                 return null;
             } else if (input.equals("10")) {
                 return new ArrayList<>();

@@ -26,7 +26,7 @@ public enum BottledDrink implements Side {
     }
 
     @Override
-    public BigDecimal getPrice() {
+    public BigDecimal getTotalPrice() {
         return price;
     }
 }

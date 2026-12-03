@@ -24,7 +24,7 @@ public enum IceCream implements Side{
     }
 
     @Override
-    public BigDecimal getPrice() {
+    public BigDecimal getTotalPrice() {
         return price;
     }
 }

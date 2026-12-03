@@ -1,11 +1,11 @@
 package com.pluralsight.models.tea_options;
 
 public enum PremiumTopping {
-    ORIGINAL("Original Cloud"),
-    PISTACHIO("Pistachio Cloud"),
-    PECAN("Pecan Cloud"),
-    STRAWBERRY("Strawberry Cloud"),
-    GUAVA("Guava Cloud"),
+    ORIGINAL("Original Cloud Foam"),
+    PISTACHIO("Pistachio Cloud Foam"),
+    PECAN("Pecan Cloud Foam"),
+    STRAWBERRY("Strawberry Cloud Foam"),
+    GUAVA("Guava Cloud Foam"),
     NONE("No Foam");
 
     private final String label;

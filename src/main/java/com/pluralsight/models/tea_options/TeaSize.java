@@ -29,20 +29,20 @@ public enum TeaSize {
     private final BigDecimal priceBase;
     private final BigDecimal priceMilk;
     private final BigDecimal priceExtraMilk;
-    private final BigDecimal priceFoam;
-    private final BigDecimal priceExtraFoam;
+    private final BigDecimal pricePremiumTopping;
+    private final BigDecimal priceExtraPremiumTopping;
 
 
     // Constructor
 
 
-    TeaSize(String label, String units, BigDecimal priceBase, BigDecimal priceMilk, BigDecimal priceExtraMilk, BigDecimal priceFoam, BigDecimal priceExtraFoam) {
+    TeaSize(String label, String units, BigDecimal priceBase, BigDecimal priceMilk, BigDecimal priceExtraMilk, BigDecimal pricePremiumTopping, BigDecimal priceExtraPremiumTopping) {
         this.label = label;
         this.priceBase = priceBase;
         this.priceMilk = priceMilk;
         this.priceExtraMilk = priceExtraMilk;
-        this.priceFoam = priceFoam;
-        this.priceExtraFoam = priceExtraFoam;
+        this.pricePremiumTopping = pricePremiumTopping;
+        this.priceExtraPremiumTopping = priceExtraPremiumTopping;
     }
 
     public String getLabel() {
@@ -61,16 +61,17 @@ public enum TeaSize {
         return priceExtraMilk;
     }
 
-    public BigDecimal getPriceFoam() {
-        return priceFoam;
+    public BigDecimal getPricePremiumTopping() {
+        return pricePremiumTopping;
     }
 
-    public BigDecimal getPriceExtraFoam() {
-        return priceExtraFoam;
+    public BigDecimal getPriceExtraPremiumTopping() {
+        return priceExtraPremiumTopping;
     }
 
     @Override
     public String toString() {
-        return this.label;
+        return String.format("""
+                %-36s $%.2f""", label, getPriceBase());
     }
 }

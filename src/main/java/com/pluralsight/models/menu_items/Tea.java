@@ -122,20 +122,25 @@ public class Tea implements Item {
     }
 
     @Override
-    public BigDecimal getPrice() {
-        return priceBase;
+    public String toString() {
+        return String.format("""
+                Custom Tea
+                  %s
+                  %s
+                  %s
+                  %s
+                  %s
+                  %s
+                  %s
+                  %s""", getSize(), getMilk(), isExtraMilk(), getFoam(), isExtraFoam(), getRegularToppings(), getSugar(), getIce());
     }
 
     @Override
-    public String toString() {
-        return "Tea" +
-                "\n" + getSize() +
-                "\n" + getMilk() +
-                "\n" + isExtraMilk() +
-                "\n" + getFoam() +
-                "\n" + isExtraFoam() +
-                "\n" + getRegularToppings() +
-                "\n" + getSugar() +
-                "\n" + getIce();
+    public BigDecimal getPrice() {
+        return size.getPriceBase()
+                .add(size.getPriceMilk())
+                .add(size.getPriceExtraMilk())
+                .add(size.getPricePremiumTopping())
+                .add(size.getPriceExtraPremiumTopping());
     }
 }

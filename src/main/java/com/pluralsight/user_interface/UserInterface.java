@@ -4,6 +4,7 @@ import com.pluralsight.models.Order;
 import com.pluralsight.models.menu_items.*;
 import com.pluralsight.models.tea_options.*;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,7 +23,7 @@ public class UserInterface {
             System.out.println("\nWould you like to start a new order?");
             printDivider();
             System.out.println("""
-                    [1] New order
+                    [1] Start new order
                     [0] Exit""");
             printDivider();
             choice = Console.promptForInteger("› Select: ", false);
@@ -52,7 +53,8 @@ public class UserInterface {
                     [1] Tea drinks
                     [2] Bottled drinks
                     [3] Ice cream
-                    [4] Checkout
+                    [4] View cart
+                    [5] Check out
                     [0] Cancel order""");
             printDivider();
             Integer choice = Console.promptForInteger("› Select: ", false);
@@ -70,8 +72,11 @@ public class UserInterface {
                     break;
                 }
                 case 4 -> {
+                    viewCart();
+                    break;
+                }
+                case 5 -> {
                     checkout();
-                    System.out.println(order.toString());
                     break;
                 }
                 case 0 -> {
@@ -101,30 +106,30 @@ public class UserInterface {
         } // Cancels this tea and returns to order screen
 
         Milk milk = selectFromTeaOptions(
-                "Would you like any milk?", Milk.values()); // Prompt for milk type
+                "Would you like any milk?", Milk.values(), size.getPriceMilk()); // Prompt for milk type
         if (milk == null) {
             return;
         } // Cancels this tea and returns to order screen
 
         Boolean extraMilk = false;
         if (milk != Milk.NONE) { // Prompt for extra milk only if milk was selected
-            extraMilk = selectExtraTopping("Would you like extra milk?");
+            extraMilk = selectExtraTopping("Would you like extra milk?", size.getPriceExtraMilk());
         }
         if (extraMilk == null) {
             return;
         } // Cancels this tea and returns to order screen
 
         PremiumTopping premiumTopping = selectFromTeaOptions("""
-                Add our handcrafted cloud premiumTopping
+                Would you like handcrafted cloud foam?
                 (Whipped cream cheese, cream, milk, and salt
-                for a rich, slightly salty-sweet premiumTopping):""", PremiumTopping.values()); // Prompt for premium topping
+                for a rich, slightly salty-sweet foam)""", PremiumTopping.values(), size.getPricePremiumTopping()); // Prompt for premium topping
         if (premiumTopping == null) {
             return;
         } // Cancels this tea and returns to order screen
 
         Boolean extraFoam = false;
         if (premiumTopping != PremiumTopping.NONE) { // Prompt for extra premiumTopping only if premiumTopping was selected
-            extraFoam = selectExtraTopping("Would you like extra premiumTopping?");
+            extraFoam = selectExtraTopping("Would you like extra foam?", size.getPriceExtraPremiumTopping());
         }
         if (extraFoam == null) {
             return;
@@ -136,7 +141,7 @@ public class UserInterface {
         }
 
         Sugar sugar = selectFromTeaOptions(
-                "Adjust sugar amount for your tea:", Sugar.values()); // Prompt for sugar option
+                "How much sugar would you like?", Sugar.values()); // Prompt for sugar option
         if (sugar == null) {
             return;
         } // Cancels this tea and returns to order screen
@@ -158,13 +163,14 @@ public class UserInterface {
      * @param
      * @return
      */
-    private static Boolean selectExtraTopping(String text) {
+    private static Boolean selectExtraTopping(String text, BigDecimal extraPrice) {
         System.out.printf("%n%s%n", text);
         printDivider();
-        System.out.println("""
-                [1] Yes
+        System.out.printf("""
+                [1] %-36s+$%.2f
                 [2] No
-                [0] Cancel tea & return to menu""");
+                [0] Cancel tea & return to menu
+                """, "Yes", extraPrice);
         printDivider();
         while (true) {
             int choice = Console.promptForInteger("› Select: ", false);
@@ -189,21 +195,21 @@ public class UserInterface {
         int maxToppings = 3;
         List<RegularTopping> selectedRegularToppings = new ArrayList<>();
         System.out.println("""
-                \nWould you like any regularToppings?
+                \nWould you like any toppings (no charge)?
                 You can select up to 3 (e.g. 1, 3, 7)""");
         printDivider();
         System.out.println(
-                "\n[1] " + RegularTopping.BROWN_SUGAR_BOBA +
-                "\n[2] " + RegularTopping.CRYSTAL_BOBA +
-                "\n[3] " + RegularTopping.SAGO_PEARLS +
-                "\n[4] " + RegularTopping.MANGO_PUREE +
-                "\n[5] " + RegularTopping.STRAWBERRY_PUREE +
-                "\n[6] " + RegularTopping.GREEN_GRAPE_PUREE +
-                "\n[7] " + RegularTopping.GRAPEFRUIT_PULP +
-                "\n[8] " + RegularTopping.GUAVA_JUICE +
-                "\n[9] " + RegularTopping.COCONUT_MILK_JELLY +
-                "\n[10] No regularToppings" +
-                "\n[0] Cancel Order");
+                "[1] " + RegularTopping.BROWN_SUGAR_BOBA +
+                        "\n[2] " + RegularTopping.CRYSTAL_BOBA +
+                        "\n[3] " + RegularTopping.SAGO_PEARLS +
+                        "\n[4] " + RegularTopping.MANGO_PUREE +
+                        "\n[5] " + RegularTopping.STRAWBERRY_PUREE +
+                        "\n[6] " + RegularTopping.GREEN_GRAPE_PUREE +
+                        "\n[7] " + RegularTopping.GRAPEFRUIT_PULP +
+                        "\n[8] " + RegularTopping.GUAVA_JUICE +
+                        "\n[9] " + RegularTopping.COCONUT_MILK_JELLY +
+                        "\n[10] No toppings" +
+                        "\n[0] Cancel Order");
         printDivider();
         while (true) {
             String input = Console.promptForString("› Select: ", false);
@@ -261,7 +267,8 @@ public class UserInterface {
             case 7 -> regularTopping = RegularTopping.GRAPEFRUIT_PULP;
             case 8 -> regularTopping = RegularTopping.GUAVA_JUICE;
             case 9 -> regularTopping = RegularTopping.COCONUT_MILK_JELLY;
-            default -> {}
+            default -> {
+            }
         }
         return regularTopping;
     }
@@ -271,7 +278,7 @@ public class UserInterface {
      */
     private static void addSide(String header, Order order, Side[] options) {
         System.out.println("\n" + header);
-printDivider();
+        printDivider();
         for (int i = 0; i < options.length; i++) {
             System.out.println("[" + (i + 1) + "] " + options[i].toStringWithPrice()); // Print side options in format "[1] Water"
         }
@@ -295,11 +302,20 @@ printDivider();
     /**
      * Method to replace all separate enum methods
      */
-    private static <T> T selectFromTeaOptions(String header, T[] teaOptions) {
+    private static <T> T selectFromTeaOptions(String header, T[] teaOptions, BigDecimal price) {
         System.out.println("\n" + header); // Print header, for example "What tea size would you like?"
-printDivider();
-        for (int i = 0; i < teaOptions.length; i++) { // Display all values in enum class
-            System.out.println("[" + (i + 1) + "] " + teaOptions[i]); // Print menu option in format "[1] Small"
+        printDivider();
+        for (int i = 0; i < teaOptions.length; i++) { // Display all options in enum class
+            String priceLabel = "";
+            if (price != null
+                    && (i < teaOptions.length - 1)) { // Print every option except the last - it doesn't include price
+                priceLabel = String.valueOf(price);
+                System.out.printf("""
+                    [%d] %-36s+$%s%n""", (i + 1), teaOptions[i].toString(), priceLabel); // Print menu option in format "[1] Small    $4.00"
+            } else {
+                System.out.printf("""
+                    [%d] %-36s%n""", (i + 1), teaOptions[i].toString()); // Print last option in enum class without price
+            }
         }
         System.out.println("[0] Cancel tea & return to menu");
         printDivider();
@@ -317,10 +333,30 @@ printDivider();
         }
     }
 
-    private static void checkout() {
+    /**
+     * Overload method to use for prompting tea size, and tea options included in base price.
+     * TeaSize – Size has not been initialized yet, so you cannot use size.getBasePrice() as argument
+     */
+    private static <T> T selectFromTeaOptions(String header, T[] teaOptions) {
+        return selectFromTeaOptions(header, teaOptions, null);
     }
 
     /**
+     * Cart Screen:
+     * Displays all added items, their prices, and total price in current order
+     */
+    private static void viewCart() {
+        System.out.println("Your order summary");
+        printDivider();
+        System.out.println(order.toString());
+    }
+
+    private static void checkout() {
+        System.out.println("Your order is paid.");
+    }
+
+    /**
+     * Confirm Order Cancellation Screen
      * Confirms with customer whether they want to cancel current order
      */
     private static void confirmOrderCancellation() {
@@ -338,7 +374,9 @@ printDivider();
                     System.out.println("\nYour order was cancelled.");
                     return;
                 }
-                case 2 -> {return;}
+                case 2 -> {
+                    return;
+                }
                 default -> System.out.println("Invalid option, please try again.");
             }
         }

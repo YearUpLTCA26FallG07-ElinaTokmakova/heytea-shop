@@ -123,16 +123,38 @@ public class Tea implements Item {
 
     @Override
     public String toString() {
-        return String.format("""
-                Custom Tea
-                  %s
-                  %s
-                  %s
-                  %s
-                  %s
-                  %s
-                  %s
-                  %s""", getSize(), getMilk(), isExtraMilk(), getFoam(), isExtraFoam(), getRegularToppings(), getSugar(), getIce());
+        StringBuilder tea = new StringBuilder();
+
+        // Add title and base price
+        tea.append("Custom Tea");
+        tea.append(String.format("%n  %-32s", getSize()));
+
+        // Check whether to display milk
+        if (milk != Milk.NONE) {
+            tea.append(String.format("%n  %-32s+$%.2f", getMilk(), size.getPriceMilk()));
+            if (extraMilk) {
+                tea.append(String.format("%n  %-32s+$%.2f", "Extra milk", size.getPriceExtraMilk()));
+            }
+        }
+        return tea.toString();
+//        return String.format("""
+//                Custom Tea
+//                  %s
+//                  %36s+$%.2f
+//                  %36s+$%.2f
+//                  %36s+$.2f
+//                  %36s+$.2f
+//                  %s
+//                  %s
+//                  %s""",
+//                getSize(),
+//                getMilk(), size.getPriceMilk(),
+//                isExtraMilk(),
+//                getFoam(),
+//                isExtraFoam(),
+//                getRegularToppings(),
+//                getSugar(),
+//                getIce());
     }
 
     @Override

@@ -346,7 +346,7 @@ public class UserInterface {
      * Displays all added items, their prices, and total price in current order
      */
     private static void viewCart() {
-        System.out.println("Your order summary");
+        System.out.println("\nYour order summary");
         printDivider();
         System.out.println(order.toString());
     }

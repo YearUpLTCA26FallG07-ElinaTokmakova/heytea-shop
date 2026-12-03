@@ -5,7 +5,8 @@ import java.util.List;
 
 public class Order {
     private List<Item> items;
-//    private int orderNumber; // todo String
+//    private int orderNumber; // todo orderNumber as String = txt fileName = timeOrderSaved
+    // todo OrderTracker class
 
 
     public Order(List<Item> items, int orderNumber) {

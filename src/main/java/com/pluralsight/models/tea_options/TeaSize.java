@@ -72,6 +72,6 @@ public enum TeaSize {
     @Override
     public String toString() {
         return String.format("""
-                %-36s $%.2f""", label, getPriceBase());
+                %-36s+$%.2f""", label, getPriceBase());
     }
 }

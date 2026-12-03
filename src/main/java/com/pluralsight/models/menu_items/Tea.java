@@ -24,7 +24,7 @@ public class Tea implements Item {
         this.extraMilk = extraMilk;
         this.premiumTopping = premiumTopping;
         this.extraFoam = extraFoam;
-        this.regularToppings = new ArrayList<>();
+        this.regularToppings = regularToppings;
         this.sugar = sugar;
         this.ice = ice;
     }
@@ -104,7 +104,7 @@ public class Tea implements Item {
     /**
      * Adds toppings to a list
      */
-    public boolean addRegularTopping(RegularTopping regularTopping) {
+    public boolean addToppingToList(RegularTopping regularTopping) {
         if (regularTopping == null) {
             return false;
         }
@@ -127,7 +127,7 @@ public class Tea implements Item {
         StringBuilder tea = new StringBuilder();
 
         // Display title and base price (size) option
-        tea.append("Custom Tea");
+        tea.append(String.format("%-41s$%.2f", "Custom Tea", getTotalPrice()));
         tea.append(String.format("%n  %-36s", getSize()));
 
         // Check whether to display milk and extra milk options
@@ -146,38 +146,51 @@ public class Tea implements Item {
             }
         }
 
+        // Check whether to display regular toppings
+        if (!regularToppings.isEmpty()) {
+            for (RegularTopping topping : regularToppings) {
+                if (topping != null) {
+                    tea.append(String.format("%n  %s", topping));
+                }
+            }
+        }
+
         // Display sugar option
         tea.append(String.format("%n  %s", sugar));
 
         // Display ice option
         tea.append(String.format("%n  %s", ice));
         return tea.toString();
-//        return String.format("""
-//                Custom Tea
-//                  %s
-//                  %36s+$%.2f
-//                  %36s+$%.2f
-//                  %36s+$.2f
-//                  %36s+$.2f
-//                  %s
-//                  %s
-//                  %s""",
-//                getSize(),
-//                getMilk(), size.getPriceMilk(),
-//                isExtraMilk(),
-//                getFoam(),
-//                isExtraFoam(),
-//                getRegularToppings(),
-//                getSugar(),
-//                getIce());
     }
 
+    /**
+     * Returns total price
+     * @return BigDecimal total price
+     */
     @Override
     public BigDecimal getTotalPrice() {
-        return size.getPriceBase()
-                .add(size.getPriceMilk())
-                .add(size.getPriceExtraMilk())
-                .add(size.getPricePremiumTopping())
-                .add(size.getPriceExtraPremiumTopping());
+        BigDecimal total = size.getPriceBase();
+
+        // Check to add milk price
+        if (milk != Milk.NONE) {
+            total = total.add(size.getPriceMilk());
+
+            // Check to add extra milk price
+            if (extraMilk) {
+                total = total.add(size.getPriceExtraMilk());
+            }
+        }
+
+        // Check to add premium topping price
+        if (premiumTopping!= PremiumTopping.NONE) {
+            total = total.add(size.getPricePremiumTopping());
+
+            // Check to add extra premium price
+            if (extraFoam) {
+                total = total.add(size.getPriceExtraPremiumTopping());
+            }
+        }
+
+        return total;
+        }
     }
-}

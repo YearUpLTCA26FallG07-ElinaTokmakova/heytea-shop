@@ -184,6 +184,7 @@ public class UserInterface {
                 case 0 -> {
                     return null;
                 }
+                default -> System.out.println("Invalid option, please try again.");
             }
         }
     }
@@ -266,8 +267,7 @@ public class UserInterface {
             case 7 -> regularTopping = RegularTopping.GRAPEFRUIT_PULP;
             case 8 -> regularTopping = RegularTopping.GUAVA_JUICE;
             case 9 -> regularTopping = RegularTopping.COCONUT_MILK_JELLY;
-            default -> {
-            }
+            default -> {}
         }
         return regularTopping;
     }
@@ -279,7 +279,7 @@ public class UserInterface {
         System.out.println("\n" + header);
         printDivider();
         for (int i = 0; i < options.length; i++) {
-            System.out.println("[" + (i + 1) + "] " + options[i].toStringWithPrice()); // Print side options in format "[1] Water"
+            System.out.println("[" + (i + 1) + "] " + options[i].toString()); // Print side options in format "[1] Water"
         }
         System.out.println("[0] Return to menu");
         printDivider();
@@ -345,9 +345,16 @@ public class UserInterface {
      * Displays all added items, their prices, and total price in current order
      */
     private static void viewCart() {
-        System.out.println("\nYour order summary");
+        System.out.println("\nYour cart");
         printDivider();
-        System.out.println(order.toString());
+        if(order.getAllItems().isEmpty()) {
+            System.out.println("You didn't add anything to cart yet.");
+        } else {
+            System.out.println(order.getAllItems());
+        }
+        printDivider();
+        System.out.printf("%-40s $%.2f", "TOTAL", order.getTotalOrderPrice());
+        System.out.println(); // Extra line needed after printf
     }
 
     private static void checkout() {

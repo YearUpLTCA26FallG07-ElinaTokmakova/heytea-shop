@@ -1,6 +1,8 @@
 package com.pluralsight.models;
 
 import com.pluralsight.models.menu_items.Item;
+
+import java.math.BigDecimal;
 import java.util.List;
 
 public class Order {
@@ -42,13 +44,27 @@ public class Order {
         this.items = items;
     }
 
-    @Override
-    public String toString() {
-        StringBuilder details = new StringBuilder();
+    /**
+     * @return
+     */
+    public String getAllItems() {
+        StringBuilder allItems = new StringBuilder();
         for (int i = 0; i < items.size(); i++) {
-            details.append(items.get(i));
-            details.append("\n");
+            allItems.append(items.get(i).toStringWithPrice());
+
+            // Print new line for all items except the last one
+            if (i < items.size() - 1) {
+                allItems.append("\n");
+            }
         }
-        return details.toString();
+        return allItems.toString();
+    }
+
+    public BigDecimal getTotalOrderPrice() {
+        BigDecimal total = BigDecimal.ZERO;
+        for (Item item : items) {
+            total = total.add(item.getTotalPrice());
+        }
+        return total;
     }
 }

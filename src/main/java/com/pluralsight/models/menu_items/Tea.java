@@ -122,12 +122,11 @@ public class Tea implements Item {
         return this.regularToppings.add(regularTopping);
     }
 
-    @Override
-    public String toString() {
+    public String toStringWithPrice() {
         StringBuilder tea = new StringBuilder();
 
         // Display title and base price (size) option
-        tea.append(String.format("%-41s$%.2f", "Custom Tea", getTotalPrice()));
+        tea.append(String.format("%-40s $%.2f", "Custom Tea", getTotalPrice()));
         tea.append(String.format("%n  %-36s", getSize()));
 
         // Check whether to display milk and extra milk options
@@ -147,7 +146,7 @@ public class Tea implements Item {
         }
 
         // Check whether to display regular toppings
-        if (!regularToppings.isEmpty()) {
+        if (!regularToppings.isEmpty() && regularToppings != null) {
             for (RegularTopping topping : regularToppings) {
                 if (topping != null) {
                     tea.append(String.format("%n  %s", topping));
@@ -160,6 +159,7 @@ public class Tea implements Item {
 
         // Display ice option
         tea.append(String.format("%n  %s", ice));
+
         return tea.toString();
     }
 

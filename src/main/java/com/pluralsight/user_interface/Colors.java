@@ -2,7 +2,6 @@ package com.pluralsight.user_interface;
 
 public class Colors {
 
-    // ANSI color codes
     public static final String RESET = "\u001B[0m";
     public static final String BOLD = "\u001B[1m";
     public static final String BLUE = "\u001B[38;5;153m";   // pastel blue
@@ -11,7 +10,6 @@ public class Colors {
     public static final String GRAY = "\u001B[38;5;245m";   // dim text
 
     private Colors() {
-        // utility class, no objects needed
     }
 
     /**

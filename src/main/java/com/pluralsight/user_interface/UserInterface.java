@@ -127,7 +127,7 @@ public class UserInterface {
         int choice;
         while (true) {
             choice = Console.promptForInt("› Select: ");
-            if (choice == 0 || choice == 1) {
+            if (choice == 0 || choice == 1) { // Skips invalid option
                 break;
             }
             System.out.println(Colors.error("Invalid option, please try again."));
@@ -135,7 +135,7 @@ public class UserInterface {
         if (choice == 0) {
             return;
         }
-        if (removeItemFromCart()) {
+        if (removeItemFromCart()) { // If item was found and removed
             System.out.println("\n" + Colors.success("Item removed from your cart."));
         }
     }

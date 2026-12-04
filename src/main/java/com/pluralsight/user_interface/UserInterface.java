@@ -81,10 +81,10 @@ public class UserInterface {
                         addTeaDrink();
                     }
                     case 2 -> {
-                        addSide("Bottled Drinks (12oz | 355ml)", order, BottledDrink.values());
+                        addSide("Bottled Drinks (12oz | 355ml)", order, "Drink", BottledDrink.values());
                     }
                     case 3 -> {
-                        addSide("Ice Cream (5oz | 140g)", order, IceCream.values());
+                        addSide("Ice Cream (5oz | 140g)", order, "Ice cream", IceCream.values());
                     }
                     case 4 -> {
                         displayCurrentOrder("\nYour cart");
@@ -297,7 +297,7 @@ public class UserInterface {
     /**
      * Adds side to order (can be used with bottled drink or ice cream)
      */
-    private static void addSide(String header, Order order, Side[] options) {
+    private static void addSide(String header, Order order, String sideName, Side[] options) {
         System.out.println("\n" + header);
         printDivider();
         for (int i = 0; i < options.length; i++) {
@@ -313,6 +313,7 @@ public class UserInterface {
             } else if (choice > 0
                     && choice <= options.length) {
                 order.addItem(options[choice - 1]); // If customer selects [1], 1st value index is [0]
+                System.out.printf("%n%s was added to your cart.%n", sideName);
                 return;
             } else {
                 System.out.println("Invalid option, please try again.");

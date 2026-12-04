@@ -16,7 +16,8 @@ public class Receipt {
             DateTimeFormatter.ofPattern("yyyyMMdd-HHmm"); // Formate of receipt file name
 
     /**
-     * Saves receipt as .txt file in "receipts" folder
+     * Writes receipt for current order to .txt file in "receipts" folder
+     * @param order to include in receipt
      */
     public static void saveReceipt(Order order) {
         if (order == null) {
@@ -62,6 +63,10 @@ public class Receipt {
         }
     }
 
+    /**
+     * Creates receipt number, date and time for the current moment
+     * @return list with Strings – receipt number, date, and time
+     */
     private static List<String> createDateAndTime() {
         LocalDate date = LocalDate.now();
         LocalTime time = LocalTime.now();

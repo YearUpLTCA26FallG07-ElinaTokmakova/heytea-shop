@@ -66,13 +66,13 @@ public class UserInterface {
             System.out.println("\nExplore our menu");
             printDivider();
             System.out.println("""
-                    [1] Signature teas
-                    [2] Custom teas
-                    [3] Bottled drinks
-                    [4] Ice cream
-                    [5] View cart
-                    [6] Check out
-                    [0] Cancel order""");
+                    [1] ⭐ Signature teas
+                    [2] 🧋 Custom teas
+                    [3] 🍾 Bottled drinks
+                    [4] 🍨 Ice cream
+                    [5] 🛒 View cart
+                    [6] 💵 Check out
+                    [0] ✖️ Cancel order""");
             printDivider();
 
             while (true) {
@@ -254,7 +254,6 @@ public class UserInterface {
     private static List<RegularTopping> selectRegularToppings() {
         clearScreen();
         int maxToppings = 3;
-        List<RegularTopping> selectedRegularToppings = new ArrayList<>();
         System.out.println("""
                 \nWould you like any toppings (no charge)?
                 You can select up to 3 (e.g. 1, 3, 7)""");
@@ -273,6 +272,7 @@ public class UserInterface {
                         "\n[0] Cancel tea & return to menu");
         printDivider();
         while (true) {
+            List<RegularTopping> selectedRegularToppings = new ArrayList<>();
             String input = Console.promptForString("› Select: ", false);
             switch (input) {
                 case "" -> {
@@ -288,7 +288,7 @@ public class UserInterface {
             }
             String[] choices = input.split(","); // Split user input
             if (choices.length > maxToppings) {
-                System.out.println("Please select up to 3 regularToppings.");
+                System.out.println("Please select up to 3 toppings.");
                 continue;
             }
             boolean invalid = false; // Used for prompting customer again in case some choice was invalid
@@ -300,7 +300,14 @@ public class UserInterface {
                 }
                 try {
                     RegularTopping regularTopping = getTopping(c);
-                    if (regularTopping == null) {
+                    if (regularTopping != null && selectedRegularToppings.contains(regularTopping)) {
+                        System.out.println("You picked " + regularTopping + " more than once. " +
+                                "\nPlease select different toppings.");
+                        invalid = true;
+                        break;
+                    }
+                    if (regularTopping == null ||
+                            selectedRegularToppings.contains(regularTopping)) {
                         invalid = true;
                         break; // Exits "for" loop, prompts "while" again
                     }

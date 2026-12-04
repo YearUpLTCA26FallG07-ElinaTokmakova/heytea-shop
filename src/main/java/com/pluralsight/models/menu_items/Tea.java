@@ -3,7 +3,6 @@ package com.pluralsight.models.menu_items;
 import com.pluralsight.models.tea_options.*;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 
 public class Tea implements Item {
@@ -102,26 +101,9 @@ public class Tea implements Item {
     }
 
     /**
-     * Adds toppings to a list
+     * Formats tea options and their prices – used in receipt, cart, checkout
+     * @return String
      */
-    public boolean addToppingToList(RegularTopping regularTopping) {
-        if (regularTopping == null) {
-            return false;
-        }
-        if (this.regularToppings == null) {
-            this.regularToppings = new ArrayList<>();
-        }
-        // There can be up to 3 regular toppings for one Tea
-        int maxRegularToppings = 3;
-        if (this.regularToppings.size() >= maxRegularToppings) {
-            return false;
-        }
-        if (this.regularToppings.contains(regularTopping)) {
-            return false;
-        }
-        return this.regularToppings.add(regularTopping);
-    }
-
     public String toStringWithPrice() {
         StringBuilder tea = new StringBuilder();
 
@@ -146,7 +128,7 @@ public class Tea implements Item {
         }
 
         // Check whether to display regular toppings
-        if (!regularToppings.isEmpty() && regularToppings != null) {
+        if (regularToppings != null && !regularToppings.isEmpty()) {
             for (RegularTopping topping : regularToppings) {
                 if (topping != null) {
                     tea.append(String.format("%n  %s", topping));
@@ -164,7 +146,7 @@ public class Tea implements Item {
     }
 
     /**
-     * Returns total price
+     * Returns total price with all options included
      *
      * @return BigDecimal total price
      */

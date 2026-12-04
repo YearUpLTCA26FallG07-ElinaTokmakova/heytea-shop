@@ -3,19 +3,14 @@ package com.pluralsight.models;
 import com.pluralsight.models.menu_items.Item;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Order {
     private List<Item> items;
-    private LocalDateTime timePlaced;
-//    private int orderNumber; // todo orderNumber as String = txt fileName = timeOrderSaved
-    // todo OrderTracker class
 
-
-    public Order(List<Item> items, LocalDateTime timePlaced) {
-        this.items = items;
-        this.timePlaced = LocalDateTime.now();
+    public Order(List<Item> items) {
+        this.items = (items != null) ? items : new ArrayList<>();
     }
 
     public List<Item> getItems() {
@@ -26,22 +21,10 @@ public class Order {
         this.items = items;
     }
 
-    public LocalDateTime getTimePlaced() {
-        return timePlaced;
-    }
-
-    public void setTimePlaced(LocalDateTime timePlaced) {
-        this.timePlaced = timePlaced;
-    }
-
-    //    public int getOrderNumber() {
-//        return orderNumber;
-//    }
-//
-//    public void setOrderNumber(int orderNumber) {
-//        this.orderNumber = orderNumber;
-//    }
-
+    /**
+     * Used to add Item to the order
+     * @param item - Tea, SignatureTea, BottledDrink, IceCream
+     */
     public void addItem(Item item) {
         items.add(item);
     }
@@ -50,12 +33,9 @@ public class Order {
         items.remove(item);
     }
 
-    public Order(List<Item> items) {
-        this.items = items;
-    }
-
     /**
-     * @return
+     * Formats every item and its toppings on new line with corresponding prices
+     * @return String
      */
     public String toString() {
         StringBuilder allItems = new StringBuilder();
@@ -71,7 +51,10 @@ public class Order {
         return allItems.toString();
     }
 
-
+    /**
+     * Adds all items total cost
+     * @return BigDecimal total price of order
+     */
     public BigDecimal getTotalOrderPrice() {
         BigDecimal total = BigDecimal.ZERO;
         for (Item item : items) {
@@ -80,6 +63,10 @@ public class Order {
         return total;
     }
 
+    /**
+     * Formats total order price with a label – used in cart, receipt, and checkout
+     * @return String label TOTAL aligned to the left, price to the right
+     */
     public String formatTotalOrderPrice() {
         return String.format("%-39s%7s", "TOTAL", String.format("$%.2f", getTotalOrderPrice()));
     }

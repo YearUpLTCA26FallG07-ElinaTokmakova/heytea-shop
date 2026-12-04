@@ -109,7 +109,12 @@ public class UserInterface {
         }
     }
 
+    /**
+     * Prompts customer to customize signature tea – size, sugar, ice,
+     * Adds it to order.
+     */
     private static void addSignatureTea() {
+        clearScreen();
         SignatureTeaOption option = selectFromTeaOptions(
                 "What signature drink would you like?", SignatureTeaOption.values());
         if (option == null) {
@@ -139,10 +144,11 @@ public class UserInterface {
     }
 
     /**
-     * Customizes tea drink and adds it to order
-     *
+     * Prompts customer to fully customize tea.
+     * Adds it to order.
      */
     private static void addTeaDrink() {
+        clearScreen();
         TeaSize size = selectFromTeaOptions(
                 "What drink size would you like?", TeaSize.values()); // Prompt for tea size
         if (size == null) {
@@ -210,10 +216,12 @@ public class UserInterface {
     /**
      * Prompts customer for extra topping amount
      *
-     * @param
-     * @return
+     * @param text prompt for customer
+     * @param extraPrice displays price of extra foam or milk
+     * @return Boolean
      */
     private static Boolean selectExtraTopping(String text, BigDecimal extraPrice) {
+        clearScreen();
         System.out.printf("%n%s%n", text);
         printDivider();
         System.out.printf("""
@@ -240,9 +248,11 @@ public class UserInterface {
     }
 
     /**
-     * Prompts customer for regular regularToppings – up to 3 choices
+     * Prompts customer for regular toppings – up to 3 choices
+     * @return null if cancel ordering tea, or new list
      */
     private static List<RegularTopping> selectRegularToppings() {
+        clearScreen();
         int maxToppings = 3;
         List<RegularTopping> selectedRegularToppings = new ArrayList<>();
         System.out.println("""
@@ -308,6 +318,11 @@ public class UserInterface {
         }
     }
 
+    /**
+     * Connects choice number with regular topping enum
+     * @param c customer choice for selectRegularToppings()
+     * @return regular topping to use in selectRegularTopping()
+     */
     private static RegularTopping getTopping(String c) {
         int choice = Integer.parseInt(c);
         RegularTopping regularTopping = null;
@@ -328,9 +343,10 @@ public class UserInterface {
     }
 
     /**
-     * Adds side to order (can be used with bottled drink or ice cream)
+     * Prompts customer to aaa side to order (can be used with bottled drink or ice cream)
      */
     private static void addSide(String header, Order order, String sideName, Side[] options) {
+        clearScreen();
         System.out.println("\n" + header);
         printDivider();
         for (int i = 0; i < options.length; i++) {
@@ -355,9 +371,12 @@ public class UserInterface {
     }
 
     /**
-     * Method to replace all separate enum methods
+     * Displays a list of tea options in menu with order number and price if applicable
+     * e.g. [1] Small       $4.00
+     * e.g. [2] Grapefruit pulp
      */
     private static <T> T selectFromTeaOptions(String header, T[] teaOptions, BigDecimal price) {
+        clearScreen();
         System.out.println("\n" + header); // Print header, for example "What tea size would you like?"
         printDivider();
         for (int i = 0; i < teaOptions.length; i++) { // Display all options in enum class
@@ -405,7 +424,13 @@ public class UserInterface {
         return selectFromTeaOptions(header, teaOptions, null);
     }
 
+    /**
+     * Prompts customer to pick a size for signature tea
+     * @param signatureOption enum
+     * @return TeaSize
+     */
     private static TeaSize selectSignatureSize(SignatureTeaOption signatureOption) {
+        clearScreen();
         System.out.println("\nWhat drink size would you like?");
         printDivider();
         TeaSize[] sizes = TeaSize.values();
@@ -432,6 +457,7 @@ public class UserInterface {
      * Displays all added items, their prices, and total price in current order
      */
     private static void displayCurrentOrder(String header) {
+        clearScreen();
         System.out.println(header);
         printDivider();
         if (order.toString().isEmpty()) {
@@ -443,7 +469,12 @@ public class UserInterface {
         System.out.println(order.formatTotalOrderPrice());
     }
 
+    /**
+     * Confirms with customer if they want to check out or keep ordering
+     * If customer checks out - saves receipt and creates new empty order
+     */
     private static void checkout() {
+        clearScreen();
         // If no items in cart - return to Order screen
         if (order.getItems().isEmpty()) {
             displayCurrentOrder("\nCheckout");
@@ -482,8 +513,10 @@ public class UserInterface {
     /**
      * Confirm Order Cancellation Screen
      * Confirms with customer whether they want to cancel current order
+     * If customer confirms cancellation - creates new empty order
      */
     private static void confirmOrderCancellation() {
+        clearScreen();
         System.out.println("\nAre you sure you want to cancel current order?");
         printDivider();
         System.out.println("""
@@ -512,6 +545,15 @@ public class UserInterface {
      */
     private static void printDivider() {
         System.out.println("----------------------------------------------");
+    }
+
+    /**
+     * Prints empty lines to imitate switching screens
+     */
+    private static void clearScreen() {
+        for (int i = 0; i < 50; i++) {
+            System.out.println();
+        }
     }
 }
 

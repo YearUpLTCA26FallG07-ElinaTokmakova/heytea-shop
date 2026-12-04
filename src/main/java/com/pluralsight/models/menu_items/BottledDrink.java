@@ -17,7 +17,7 @@ public enum BottledDrink implements Side {
 
     /**
      * Used for menu display
-     * @return
+     * @return String
      */
     @Override
     public String toString() {
@@ -25,7 +25,10 @@ public enum BottledDrink implements Side {
                 %-36s $%.2f""", label, price);
     }
 
-
+    /**
+     * Used for receipt, cart, and checkout
+     * @return String
+     */
     public String toStringWithPrice() {
         return String.format("""
                 %-40s $%.2f""", label, price);

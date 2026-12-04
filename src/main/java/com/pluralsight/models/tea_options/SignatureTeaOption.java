@@ -51,7 +51,7 @@ public enum SignatureTeaOption {
             )
     );
 
-    private final String displayName;
+    private final String name;
     private final BaseTea baseTea;
     private final Milk milk;
     private final boolean extraMilk;
@@ -60,7 +60,7 @@ public enum SignatureTeaOption {
     private final List<RegularTopping> regularToppings;
 
     SignatureTeaOption(
-            String displayName,
+            String name,
             BaseTea baseTea,
             Milk milk,
             boolean extraMilk,
@@ -68,7 +68,7 @@ public enum SignatureTeaOption {
             boolean extraFoam,
             List<RegularTopping> regularToppings
     ) {
-        this.displayName = displayName;
+        this.name = name;
         this.baseTea = baseTea;
         this.milk = milk;
         this.extraMilk = extraMilk;
@@ -78,7 +78,7 @@ public enum SignatureTeaOption {
     }
 
     public String getDisplayName() {
-        return displayName;
+        return name;
     }
 
     public BaseTea getBaseTea() {
@@ -124,7 +124,7 @@ public enum SignatureTeaOption {
 
     public String toMenuOption() {
         String priceLabel = String.format("from $%.2f", calculatePrice(TeaSize.SMALL));
-        return String.format("%-31s%11s", displayName, priceLabel);
+        return String.format("%-31s%11s", name, priceLabel);
     }
 
     public String toSizeMenuOption(TeaSize size) {
@@ -134,6 +134,6 @@ public enum SignatureTeaOption {
 
     @Override
     public String toString() {
-        return displayName;
+        return name;
     }
 }

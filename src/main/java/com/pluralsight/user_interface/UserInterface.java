@@ -66,11 +66,12 @@ public class UserInterface {
             System.out.println("\nExplore our menu");
             printDivider();
             System.out.println("""
-                    [1] Tea drinks
-                    [2] Bottled drinks
-                    [3] Ice cream
-                    [4] View cart
-                    [5] Check out
+                    [1] Signature teas
+                    [2] Custom teas
+                    [3] Bottled drinks
+                    [4] Ice cream
+                    [5] View cart
+                    [6] Check out
                     [0] Cancel order""");
             printDivider();
 
@@ -78,18 +79,21 @@ public class UserInterface {
                 int choice = Console.promptForInt("› Select: ");
                 switch (choice) { // Process selected menu option
                     case 1 -> {
-                        addTeaDrink();
+                        addSignatureTea();
                     }
                     case 2 -> {
-                        addSide("Bottled Drinks (12oz | 355ml)", order, "Drink", BottledDrink.values());
+                        addTeaDrink();
                     }
                     case 3 -> {
-                        addSide("Ice Cream (5oz | 140g)", order, "Ice cream", IceCream.values());
+                        addSide("Bottled Drinks (12oz | 355ml)", order, "Drink", BottledDrink.values());
                     }
                     case 4 -> {
-                        displayCurrentOrder("\nYour cart");
+                        addSide("Ice Cream (5oz | 140g)", order, "Ice cream", IceCream.values());
                     }
                     case 5 -> {
+                        displayCurrentOrder("\nYour cart");
+                    }
+                    case 6 -> {
                         checkout();
                     }
                     case 0 -> {
@@ -103,6 +107,35 @@ public class UserInterface {
                 break;
             }
         }
+    }
+
+    private static void addSignatureTea() {
+        SignatureTeaOption option = selectFromTeaOptions(
+                "What signature drink would you like?", SignatureTeaOption.values());
+        if (option == null) {
+            return;
+        }
+
+        TeaSize size = selectSignatureSize(option);
+        if (size == null) {
+            return;
+        }
+
+        Sugar sugar = selectFromTeaOptions(
+                "How much sugar would you like?", Sugar.values());
+        if (sugar == null) {
+            return;
+        }
+
+        Ice ice = selectFromTeaOptions(
+                "How much ice would you like?", Ice.values());
+        if (ice == null) {
+            return;
+        }
+
+        SignatureTea signatureTea = new SignatureTea(option, size, sugar, ice);
+        order.addItem(signatureTea);
+        System.out.printf("%n%s was added to your cart.%n", option.getDisplayName());
     }
 
     /**
@@ -328,18 +361,24 @@ public class UserInterface {
         System.out.println("\n" + header); // Print header, for example "What tea size would you like?"
         printDivider();
         for (int i = 0; i < teaOptions.length; i++) { // Display all options in enum class
-            String option = (teaOptions[i] instanceof TeaSize size)
-                    ? size.toMenuOption()
-                    : teaOptions[i].toString();
+            String option;
+            if (teaOptions[i] instanceof TeaSize size) {
+                option = size.toMenuOption();
+            } else if (teaOptions[i] instanceof SignatureTeaOption signatureTea) {
+                option = signatureTea.toMenuOption();
+            } else {
+                option = teaOptions[i].toString();
+            }
 
-            if (price != null
+            if (!(teaOptions[i] instanceof SignatureTeaOption)
+                    && price != null
                     && (i < teaOptions.length - 1)) { // Print every option except the last - it doesn't include price
                 String priceLabel = String.valueOf(price);
                 System.out.printf("""
                         [%d] %-36s+$%s%n""", (i + 1), option, priceLabel); // Print menu option in format "[1] Small    $4.00"
             } else {
                 System.out.printf("""
-                        [%d] %s%n""", (i + 1), option); // Print last option in enum class without price
+                        [%d] %s%n""", (i + 1), option); // Print signature option or last option without "+$"
             }
         }
         System.out.println("[0] Cancel tea & return to menu");
@@ -364,6 +403,28 @@ public class UserInterface {
      */
     private static <T> T selectFromTeaOptions(String header, T[] teaOptions) {
         return selectFromTeaOptions(header, teaOptions, null);
+    }
+
+    private static TeaSize selectSignatureSize(SignatureTeaOption signatureOption) {
+        System.out.println("\nWhat drink size would you like?");
+        printDivider();
+        TeaSize[] sizes = TeaSize.values();
+        for (int i = 0; i < sizes.length; i++) {
+            System.out.println("[" + (i + 1) + "] " + signatureOption.toSizeMenuOption(sizes[i]));
+        }
+        System.out.println("[0] Cancel tea & return to menu");
+        printDivider();
+
+        while (true) {
+            int choice = Console.promptForInt("› Select: ");
+            if (choice == 0) {
+                return null;
+            } else if (choice > 0 && choice <= sizes.length) {
+                return sizes[choice - 1];
+            } else {
+                System.out.println("Invalid option, please try again.");
+            }
+        }
     }
 
     /**

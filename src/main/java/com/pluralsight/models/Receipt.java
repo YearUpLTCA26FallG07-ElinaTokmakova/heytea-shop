@@ -3,9 +3,7 @@ package com.pluralsight.models;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,11 +11,11 @@ import java.util.List;
 public class Receipt {
     private static final String directory = "receipts"; // Where new receipt file is saved
     private static final DateTimeFormatter receiptNameFmt =
-            DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"); // Format of receipt file name
+            DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"); // Format of receipt file name and number
     private static final DateTimeFormatter dateFmt =
-            DateTimeFormatter.ofPattern("yyyy-MM-dd"); // Format of receipt file name
+            DateTimeFormatter.ofPattern("yyyy-MM-dd"); // Format of date
     private static final DateTimeFormatter timeFmt =
-            DateTimeFormatter.ofPattern("HH:mm:ss"); // Format of receipt file name
+            DateTimeFormatter.ofPattern("HH:mm:ss"); // Format of time
     /**
      * Writes receipt for current order to .txt file in "receipts" folder
      * @param order to print in receipt

@@ -382,14 +382,38 @@ public class UserInterface {
     }
 
     private static void checkout() {
+        // If no items in cart - return to Order screen
+        if (order.getItems().isEmpty()) {
+            displayCurrentOrder("\nCheckout");
+            printDivider();
+            System.out.println("Please add at least one item to check out.");
+            return;
+        }
+
+        // If there are items in cart
         displayCurrentOrder("\nCheckout");
-        Receipt.saveReceipt(order);
+        printDivider();
         System.out.println("""
-                
-                Your order is paid.
-                Your receipt is saved to receipts folder.""");
-        order = new Order(new ArrayList<>());
-        orderCheckedOut = true;
+                [1] Confirm & check out
+                [2] Continue ordering""");
+        printDivider();
+        while (true) {
+            int choice = Console.promptForInt("› Select: ");
+            switch (choice) {
+                case 1 -> {
+                    Receipt.saveReceipt(order);
+                    System.out.println("""
+                            
+                            Thanks for your order.
+                            Your receipt is saved to receipts folder.""");
+                    order = new Order(new ArrayList<>());
+                    orderCheckedOut = true;
+                    return;
+                }
+                case 2 -> {return;}
+                default ->  System.out.println("Invalid option, please try again.");
+            }
+        }
     }
 
 

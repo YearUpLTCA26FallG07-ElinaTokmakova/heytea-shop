@@ -29,8 +29,12 @@ public class Order {
         items.add(item);
     }
 
-    public void removeItem(Item item) {
-        items.remove(item);
+    /**
+     * Removes Item based on its index
+     * @param index value subtracted by 1 - customer input
+     */
+    public void removeItem(int index) {
+        items.remove(index);
     }
 
     /**

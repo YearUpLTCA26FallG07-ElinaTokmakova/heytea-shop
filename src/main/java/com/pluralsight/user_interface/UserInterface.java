@@ -91,7 +91,7 @@ public class UserInterface {
                         addSide("Ice Cream (5oz | 140g)", order, "Ice cream", IceCream.values());
                     }
                     case 5 -> {
-                        displayCurrentOrder("\nYour cart");
+                        viewCart();
                     }
                     case 6 -> {
                         checkout();
@@ -106,6 +106,37 @@ public class UserInterface {
                 }
                 break;
             }
+        }
+    }
+
+    /**
+     * Cart screen - shows the cart and lets customer remove items
+     */
+    private static void viewCart() {
+        displayCurrentOrder("Your cart");
+        printDivider();
+
+        if (order.getItems().isEmpty()) {
+            return;   // Nothing to remove
+        }
+        System.out.println("""
+            [1] Remove an item
+            [0] Return to menu""");
+        printDivider();
+
+        int choice;
+        while (true) {
+            choice = Console.promptForInt("› Select: ");
+            if (choice == 0 || choice == 1) {
+                break;
+            }
+            System.out.println(Colors.error("Invalid option, please try again."));
+        }
+        if (choice == 0) {
+            return;
+        }
+        if (removeItemFromCart()) {
+            System.out.println("\n" + Colors.success("Item removed from your cart."));
         }
     }
 
@@ -210,7 +241,7 @@ public class UserInterface {
 
         Tea tea = new Tea(size, base, milk, extraMilk, premiumTopping, extraFoam, regularToppings, sugar, ice); // Create a tea based on user inputs
         order.addItem(tea);
-        System.out.println("\nTea was added to your cart.");
+        System.out.println(Colors.success("\nTea was added to your cart."));
     }
 
     /**
@@ -368,7 +399,7 @@ public class UserInterface {
             } else if (choice > 0
                     && choice <= options.length) {
                 order.addItem(options[choice - 1]); // If customer selects [1], 1st value index is [0]
-                System.out.printf("%n%s was added to your cart.%n", sideName);
+                System.out.println("\n" + Colors.success(sideName + " was added to your cart."));
                 return;
             } else {
                 System.out.println(Colors.error("Invalid option, please try again."));
@@ -459,7 +490,6 @@ public class UserInterface {
     }
 
     /**
-     * Cart Screen:
      * Displays all added items, their prices, and total price in current order
      */
     private static void displayCurrentOrder(String header) {
@@ -515,6 +545,37 @@ public class UserInterface {
         }
     }
 
+    /**
+     * Shows cart items and removes the one the customer picks
+     * @return true if an item was removed, false if the customer return to menu
+     */
+    private static boolean removeItemFromCart() {
+        clearScreen();
+        List<Item> items = order.getItems();
+
+        if (items.isEmpty()) {
+            return false;
+        }
+        printHeader("Which item would you like to remove?");
+        printDivider();
+        for (int i = 0; i < items.size(); i++) {
+            System.out.println("[" + (i + 1) + "] " + items.get(i).toStringWithPrice());
+        }
+        System.out.println("[0] Return to cart");
+        printDivider();
+
+        while (true) {
+            int choice = Console.promptForInt("› Select: ");
+            if (choice == 0) {
+                return false;
+            } else if (choice > 0 && choice <= items.size()) {
+                order.removeItem(choice - 1);
+                return true;
+            } else {
+                System.out.println(Colors.error("Invalid option, please try again."));
+            }
+        }
+    }
 
     /**
      * Confirm Order Cancellation Screen
@@ -552,6 +613,7 @@ public class UserInterface {
     private static void printDivider() {
         System.out.println(Colors.dim("----------------------------------------------"));
     }
+
     /**
      * Prints a blue header
      */

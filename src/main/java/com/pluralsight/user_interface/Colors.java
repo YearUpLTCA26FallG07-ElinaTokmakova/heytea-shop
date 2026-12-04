@@ -20,14 +20,14 @@ public class Colors {
     }
 
     /**
-     * Green checkmark followed by normal text, e.g. "✓ Tea was added to your cart."
+     * Used for success messages, for example "Tea was added to your cart."
      */
     public static String success(String text) {
         return GREEN  + text + RESET;
     }
 
     /**
-     * Red warning symbol and text, e.g. "△ Invalid option, please try again."
+     * Used for errors e.g. "Invalid option, please try again."
      */
     public static String error(String text) {
         return RED + text + RESET;

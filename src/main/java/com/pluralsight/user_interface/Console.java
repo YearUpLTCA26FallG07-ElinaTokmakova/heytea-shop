@@ -66,9 +66,9 @@ public class Console {
             try { // Convert string to integer
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a valid whole number.");
+                System.out.println("Invalid input, please enter a valid whole number.");
             } catch (Exception e) {
-                System.out.println("Something went wrong. Please try again.");
+                System.out.println("Something went wrong, please try again.");
             }
         }
     }
@@ -105,9 +105,9 @@ public class Console {
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a valid whole number.");
+                System.out.println("Invalid input, please enter a valid whole number.");
             } catch (Exception e) {
-                System.out.println("Something went wrong. Please try again.");
+                System.out.println("Something went wrong, please try again.");
             }
         }
     }

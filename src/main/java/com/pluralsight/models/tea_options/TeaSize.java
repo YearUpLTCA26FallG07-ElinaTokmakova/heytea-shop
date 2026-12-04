@@ -69,6 +69,10 @@ public enum TeaSize {
         return priceExtraPremiumTopping;
     }
 
+    public String toMenuOption() {
+        return String.format("%-35s%7s", label, String.format("$%.2f", getPriceBase()));
+    }
+
     @Override
     public String toString() {
         return String.format("%-37s%7s", label, String.format("$%.2f", getPriceBase()));

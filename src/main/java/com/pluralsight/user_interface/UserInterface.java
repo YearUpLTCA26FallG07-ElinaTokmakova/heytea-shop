@@ -11,31 +11,46 @@ import java.util.List;
 
 public class UserInterface {
 
-    public static boolean orderCancelled = false;
     public static Order order = new Order(new ArrayList<>());
+    public static boolean orderCheckedOut = false;
+    public static boolean orderCancelled = false;
 
     /**
      * Displays home screen
      *
      */
     public static void displayHomeScreen() {
-        int choice;
-        do {
+        boolean exit = false;
+        while (true) {
+            if (exit) {
+                return;
+            }
             System.out.println("\nWelcome to heytea!");
             printDivider();
             System.out.println("""
                     [1] Start new order
                     [0] Exit""");
             printDivider();
-            choice = Console.promptForInt("› Select: ");
-            switch (choice) { // Process selected menu option
-                case 1 -> displayOrderScreen();
-                case 0 -> {
-                    System.out.println("\nThank you for stopping by! See you soon.");
+            while (true) {
+                int choice = Console.promptForInt("› Select: ");
+                switch (choice) { // Process selected menu option
+                    case 1 -> {
+                        displayOrderScreen();
+                        break;
+                    }
+                    case 0 -> {
+                        System.out.println("\nThank you for stopping by! See you soon.");
+                        exit = true;
+                        break;
+                    }
+                    default -> {
+                        System.out.println("Invalid option, please try again.");
+                        continue;
+                    }
                 }
-                default -> System.out.println("Invalid option, please try again.");
+                break;
             }
-        } while (choice != 0);
+        }
     }
 
     /**
@@ -43,8 +58,9 @@ public class UserInterface {
      */
     private static void displayOrderScreen() {
         orderCancelled = false;
+        orderCheckedOut = false;
         while (true) {
-            if (orderCancelled) {
+            if (orderCancelled || orderCheckedOut) {
                 return;
             }
             System.out.println("\nExplore our menu");
@@ -57,27 +73,34 @@ public class UserInterface {
                     [5] Check out
                     [0] Cancel order""");
             printDivider();
-            int choice = Console.promptForInt("› Select: ");
-            switch (choice) { // Process selected menu option
-                case 1 -> {
-                    addTeaDrink();
+
+            while (true) {
+                int choice = Console.promptForInt("› Select: ");
+                switch (choice) { // Process selected menu option
+                    case 1 -> {
+                        addTeaDrink();
+                    }
+                    case 2 -> {
+                        addSide("Bottled Drinks (12oz | 355ml)", order, BottledDrink.values());
+                    }
+                    case 3 -> {
+                        addSide("Ice Cream (5oz | 140g)", order, IceCream.values());
+                    }
+                    case 4 -> {
+                        displayCurrentOrder("\nYour cart");
+                    }
+                    case 5 -> {
+                        checkout();
+                    }
+                    case 0 -> {
+                        confirmOrderCancellation();
+                    }
+                    default -> {
+                        System.out.println("Invalid option, please try again.");
+                        continue;
+                    }
                 }
-                case 2 -> {
-                    addSide("Bottled Drinks (12oz | 355ml)", order, BottledDrink.values());
-                }
-                case 3 -> {
-                    addSide("Ice Cream (5oz | 140g)", order, IceCream.values());
-                }
-                case 4 -> {
-                    displayCurrentOrder("Your cart");
-                }
-                case 5 -> {
-                    checkout();
-                }
-                case 0 -> {
-                    confirmOrderCancellation();
-                }
-                default -> System.out.println("Invalid option, please try again.");
+                break;
             }
         }
     }
@@ -148,7 +171,7 @@ public class UserInterface {
 
         Tea tea = new Tea(size, base, milk, extraMilk, premiumTopping, extraFoam, regularToppings, sugar, ice); // Create a tea based on user inputs
         order.addItem(tea);
-        System.out.println("Tea was added to your cart.");
+        System.out.println("\nTea was added to your cart.");
     }
 
     /**
@@ -204,7 +227,7 @@ public class UserInterface {
                         "\n[8] " + RegularTopping.GUAVA_JUICE +
                         "\n[9] " + RegularTopping.COCONUT_MILK_JELLY +
                         "\n[10] No toppings" +
-                        "\n[0] Cancel tea & return to menu\"");
+                        "\n[0] Cancel tea & return to menu");
         printDivider();
         while (true) {
             String input = Console.promptForString("› Select: ", false);
@@ -265,7 +288,8 @@ public class UserInterface {
             case 7 -> regularTopping = RegularTopping.GRAPEFRUIT_PULP;
             case 8 -> regularTopping = RegularTopping.GUAVA_JUICE;
             case 9 -> regularTopping = RegularTopping.COCONUT_MILK_JELLY;
-            default -> {}
+            default -> {
+            }
         }
         return regularTopping;
     }
@@ -303,14 +327,18 @@ public class UserInterface {
         System.out.println("\n" + header); // Print header, for example "What tea size would you like?"
         printDivider();
         for (int i = 0; i < teaOptions.length; i++) { // Display all options in enum class
+            String option = (teaOptions[i] instanceof TeaSize size)
+                    ? size.toMenuOption()
+                    : teaOptions[i].toString();
+
             if (price != null
                     && (i < teaOptions.length - 1)) { // Print every option except the last - it doesn't include price
                 String priceLabel = String.valueOf(price);
                 System.out.printf("""
-                    [%d] %-36s+$%s%n""", (i + 1), teaOptions[i].toString(), priceLabel); // Print menu option in format "[1] Small    $4.00"
+                        [%d] %-36s+$%s%n""", (i + 1), option, priceLabel); // Print menu option in format "[1] Small    $4.00"
             } else {
                 System.out.printf("""
-                    [%d] %-36s%n""", (i + 1), teaOptions[i].toString()); // Print last option in enum class without price
+                        [%d] %s%n""", (i + 1), option); // Print last option in enum class without price
             }
         }
         System.out.println("[0] Cancel tea & return to menu");
@@ -360,7 +388,8 @@ public class UserInterface {
                 
                 Your order is paid.
                 Your receipt is saved to receipts folder.""");
-        Receipt.saveReceipt(order);
+        order = new Order(new ArrayList<>());
+        orderCheckedOut = true;
     }
 
 
@@ -380,6 +409,7 @@ public class UserInterface {
             switch (choice) {
                 case 1 -> {
                     orderCancelled = true;
+                    order = new Order(new ArrayList<>());
                     System.out.println("\nYour order was cancelled.");
                     return;
                 }

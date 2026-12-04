@@ -5,7 +5,7 @@ Made as a capstone project during Learn To Code Academy.
 
 # What you can do in this app
 - Order signature teas (4 options), where you only pick the size, sugar and ice
-- Order a custom tea: size, base tea, milk, cloud foam, any regular topping (up to 3), sugar and ice
+- Order a custom tea: you can pick size, base tea, milk, cloud foam, any regular topping (up to 3), sugar and ice
 - Order bottled drinks and ice cream
 - View your cart
 - Check out
@@ -16,7 +16,7 @@ Made as a capstone project during Learn To Code Academy.
 - Price is based on tea size
 - Milk and foam (premium topping) cost extra, based on tea size
 - Extra milk and extra foam cost extra as well, based on tea size
-- Regular topping are free
+- Regular toppings are free
 - Any other customizations are free
 - For signature teas - price changes only based on size, you cannot customize toppings, but you can customize ice and sugar amount
 

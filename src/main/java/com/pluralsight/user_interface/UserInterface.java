@@ -25,7 +25,7 @@ public class UserInterface {
             if (exit) {
                 return;
             }
-            System.out.println("\nWelcome to heytea!");
+            printHeader("Welcome to heytea!");
             printDivider();
             System.out.println("""
                     [1] Start new order
@@ -39,12 +39,12 @@ public class UserInterface {
                         break;
                     }
                     case 0 -> {
-                        System.out.println("\nThank you for stopping by! See you soon.");
+                        System.out.println("\n" + Colors.header("Thank you for stopping by! See you soon."));
                         exit = true;
                         break;
                     }
                     default -> {
-                        System.out.println("Invalid option, please try again.");
+                        System.out.println(Colors.error("Invalid option, please try again."));
                         continue;
                     }
                 }
@@ -63,16 +63,16 @@ public class UserInterface {
             if (orderCancelled || orderCheckedOut) {
                 return;
             }
-            System.out.println("\nExplore our menu");
+            printHeader("Explore our menu");
             printDivider();
             System.out.println("""
                     [1] ⭐ Signature teas
-                    [2] 🧋 Custom teas
-                    [3] 🍾 Bottled drinks
-                    [4] 🍨 Ice cream
-                    [5] 🛒 View cart
-                    [6] 💵 Check out
-                    [0] ✖️ Cancel order""");
+                    [2] Custom teas
+                    [3] Bottled drinks
+                    [4] Ice cream
+                    [5] View cart
+                    [6] Check out
+                    [0] Cancel order""");
             printDivider();
 
             while (true) {
@@ -100,7 +100,7 @@ public class UserInterface {
                         confirmOrderCancellation();
                     }
                     default -> {
-                        System.out.println("Invalid option, please try again.");
+                        System.out.println(Colors.error("Invalid option, please try again."));
                         continue;
                     }
                 }
@@ -140,7 +140,7 @@ public class UserInterface {
 
         SignatureTea signatureTea = new SignatureTea(option, size, sugar, ice);
         order.addItem(signatureTea);
-        System.out.printf("%n%s was added to your cart.%n", option.getDisplayName());
+        System.out.println("\n" + Colors.success(option.getDisplayName() + " was added to your cart."));
     }
 
     /**
@@ -222,7 +222,7 @@ public class UserInterface {
      */
     private static Boolean selectExtraTopping(String text, BigDecimal extraPrice) {
         clearScreen();
-        System.out.printf("%n%s%n", text);
+        printHeader(text);
         printDivider();
         System.out.printf("""
                 [1] %-36s+$%.2f
@@ -242,7 +242,7 @@ public class UserInterface {
                 case 0 -> {
                     return null;
                 }
-                default -> System.out.println("Invalid option, please try again.");
+                default -> System.out.println(Colors.error("Invalid option, please try again."));
             }
         }
     }
@@ -254,9 +254,8 @@ public class UserInterface {
     private static List<RegularTopping> selectRegularToppings() {
         clearScreen();
         int maxToppings = 3;
-        System.out.println("""
-                \nWould you like any toppings (no charge)?
-                You can select up to 3 (e.g. 1, 3, 7)""");
+        printHeader("Would you like any toppings (no charge)?");
+        System.out.println(Colors.dim("You can select up to 3 (e.g. 1, 3, 7)"));
         printDivider();
         System.out.println(
                 "[1] " + RegularTopping.BROWN_SUGAR_BOBA +
@@ -318,7 +317,7 @@ public class UserInterface {
                 }
             }
             if (invalid) {
-                System.out.println("Invalid option, please try again.");
+                System.out.println(Colors.error("Invalid option, please try again."));
                 continue;
             }
             return selectedRegularToppings;
@@ -354,7 +353,7 @@ public class UserInterface {
      */
     private static void addSide(String header, Order order, String sideName, Side[] options) {
         clearScreen();
-        System.out.println("\n" + header);
+        printHeader(header);
         printDivider();
         for (int i = 0; i < options.length; i++) {
             System.out.println("[" + (i + 1) + "] " + options[i].toString()); // Print side options in format "[1] Water"
@@ -372,7 +371,7 @@ public class UserInterface {
                 System.out.printf("%n%s was added to your cart.%n", sideName);
                 return;
             } else {
-                System.out.println("Invalid option, please try again.");
+                System.out.println(Colors.error("Invalid option, please try again."));
             }
         }
     }
@@ -384,7 +383,7 @@ public class UserInterface {
      */
     private static <T> T selectFromTeaOptions(String header, T[] teaOptions, BigDecimal price) {
         clearScreen();
-        System.out.println("\n" + header); // Print header, for example "What tea size would you like?"
+        printHeader(header);
         printDivider();
         for (int i = 0; i < teaOptions.length; i++) { // Display all options in enum class
             String option;
@@ -418,7 +417,7 @@ public class UserInterface {
                     && choice <= teaOptions.length) {
                 return teaOptions[choice - 1]; // If customer selects [1], 1st value index is [0]
             } else {
-                System.out.println("Invalid option, please try again.");
+                System.out.println(Colors.error("Invalid option, please try again."));
             }
         }
     }
@@ -438,7 +437,7 @@ public class UserInterface {
      */
     private static TeaSize selectSignatureSize(SignatureTeaOption signatureOption) {
         clearScreen();
-        System.out.println("\nWhat drink size would you like?");
+        printHeader("What drink size would you like?");
         printDivider();
         TeaSize[] sizes = TeaSize.values();
         for (int i = 0; i < sizes.length; i++) {
@@ -454,7 +453,7 @@ public class UserInterface {
             } else if (choice > 0 && choice <= sizes.length) {
                 return sizes[choice - 1];
             } else {
-                System.out.println("Invalid option, please try again.");
+                System.out.println(Colors.error("Invalid option, please try again."));
             }
         }
     }
@@ -465,7 +464,7 @@ public class UserInterface {
      */
     private static void displayCurrentOrder(String header) {
         clearScreen();
-        System.out.println(header);
+        printHeader(header);
         printDivider();
         if (order.toString().isEmpty()) {
             System.out.println("You didn't add any items yet.");
@@ -484,14 +483,14 @@ public class UserInterface {
         clearScreen();
         // If no items in cart - return to Order screen
         if (order.getItems().isEmpty()) {
-            displayCurrentOrder("\nCheckout");
+            displayCurrentOrder("Your cart");
             printDivider();
             System.out.println("Please add at least one item to check out.");
             return;
         }
 
         // If there are items in cart
-        displayCurrentOrder("\nCheckout");
+        displayCurrentOrder("Checkout");
         printDivider();
         System.out.println("""
                 [1] Confirm & check out
@@ -502,16 +501,16 @@ public class UserInterface {
             switch (choice) {
                 case 1 -> {
                     Receipt.saveReceipt(order);
-                    System.out.println("""
+                    System.out.println(Colors.success("""
                             
                             Thanks for your order.
-                            Your receipt is saved to receipts folder.""");
+                            Your receipt is saved to receipts folder."""));
                     order = new Order(new ArrayList<>());
                     orderCheckedOut = true;
                     return;
                 }
                 case 2 -> {return;}
-                default ->  System.out.println("Invalid option, please try again.");
+                default ->  System.out.println(Colors.error("Invalid option, please try again."));
             }
         }
     }
@@ -524,7 +523,7 @@ public class UserInterface {
      */
     private static void confirmOrderCancellation() {
         clearScreen();
-        System.out.println("\nAre you sure you want to cancel current order?");
+        printHeader("Are you sure you want to cancel current order?");
         printDivider();
         System.out.println("""
                 [1] Confirm & cancel
@@ -551,7 +550,13 @@ public class UserInterface {
      * Prints divider
      */
     private static void printDivider() {
-        System.out.println("----------------------------------------------");
+        System.out.println(Colors.dim("----------------------------------------------"));
+    }
+    /**
+     * Prints a blue header
+     */
+    private static void printHeader(String text) {
+        System.out.println("\n" + Colors.header(text));
     }
 
     /**
